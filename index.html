@@ -25,6 +25,14 @@
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 button,input,textarea{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tabs,.strip{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.qn{display:grid;gap:2px;font-size:12px;color:var(--muted);margin-top:6px}
+.ai-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ai-row .chip{min-height:44px}
+.qrow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.qrow4 label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
+.qrow4 input{padding:8px;text-align:right}
+.qsrc{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:4px}
+button[disabled]{opacity:.6;cursor:default}
 h1,h2,h3,p,ul,ol{margin:0}a{color:var(--prot)}
 :focus-visible{outline:2px solid var(--prot);outline-offset:2px}
 [hidden]{display:none!important}
@@ -156,10 +164,27 @@ main{max-width:1080px;margin:0 auto}
 input{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);width:100%;font-variant-numeric:tabular-nums}
 input[aria-invalid=true]{border-color:var(--warn)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.b-dev{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:9px 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--band-fg) 10%,transparent);color:var(--band-fg);font-size:14px;font-weight:500;text-align:left;cursor:pointer;min-height:44px}
+.b-dev .ic{width:18px;height:18px}.b-dev span{flex:1}.b-dev b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.adv{margin:14px 16px 0;padding:14px 16px 16px;border-radius:18px;background:var(--prot-soft)}
+.adv.up{background:light-dark(#fdf0dc,#3a2b12)}
+.adv h3{font:600 19px/1.3 var(--serif);display:flex;align-items:center;gap:8px}
+.adv h3 .ic{color:var(--prot)}.adv.up h3 .ic{color:var(--warn)}
+.adv .lead{font-size:15px;margin-top:4px;line-height:1.45}
+.dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.dg div{font-size:12px;color:var(--muted);line-height:1.3}
+.dg b{display:block;font-size:15px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.sug{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.sug li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:8px 8px 8px 12px}
+.sug li>span{flex:1;font-size:15px;line-height:1.35}
+.sug small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.btn.sm{padding:6px 14px;font-size:14px}
+.adv .after{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.45}
 @media (min-width:820px){
   .hoje{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px;padding:0 16px;align-items:start}
   .band{border-radius:22px;position:sticky;top:12px}
   .notes,.tl,.sec{padding-left:0;padding-right:0}
+  .adv{margin-left:0;margin-right:0}
   .tl::before{left:67px}
   .dayact{padding-left:92px;padding-right:0}
 }
@@ -306,7 +331,7 @@ body.modal{overflow:hidden}
 <script>
 (() => {
 'use strict';
-const ICONS = {"settings": "\u003cpath d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\">\u003c/path>\u003ccircle cx=\"12\" cy=\"12\" r=\"3\">\u003c/circle>", "chevronleft": "\u003cpath d=\"m15 18-6-6 6-6\">\u003c/path>", "chevronright": "\u003cpath d=\"m9 18 6-6-6-6\">\u003c/path>", "chevrondown": "\u003cpath d=\"m6 9 6 6 6-6\">\u003c/path>", "check": "\u003cpath d=\"M20 6 9 17l-5-5\">\u003c/path>", "plus": "\u003cpath d=\"M5 12h14\">\u003c/path>\u003cpath d=\"M12 5v14\">\u003c/path>", "x": "\u003cpath d=\"M18 6 6 18\">\u003c/path>\u003cpath d=\"m6 6 12 12\">\u003c/path>", "minus": "\u003cpath d=\"M5 12h14\">\u003c/path>", "calendarcheck": "\u003cpath d=\"M8 2v4\">\u003c/path>\u003cpath d=\"M16 2v4\">\u003c/path>\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\">\u003c/rect>\u003cpath d=\"M3 10h18\">\u003c/path>\u003cpath d=\"m9 16 2 2 4-4\">\u003c/path>", "calendardays": "\u003cpath d=\"M8 2v4\">\u003c/path>\u003cpath d=\"M16 2v4\">\u003c/path>\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\">\u003c/rect>\u003cpath d=\"M3 10h18\">\u003c/path>\u003cpath d=\"M8 14h.01\">\u003c/path>\u003cpath d=\"M12 14h.01\">\u003c/path>\u003cpath d=\"M16 14h.01\">\u003c/path>\u003cpath d=\"M8 18h.01\">\u003c/path>\u003cpath d=\"M12 18h.01\">\u003c/path>\u003cpath d=\"M16 18h.01\">\u003c/path>", "chartline": "\u003cpath d=\"M3 3v16a2 2 0 0 0 2 2h16\">\u003c/path>\u003cpath d=\"m19 9-5 5-4-4-3 3\">\u003c/path>", "bookopen": "\u003cpath d=\"M12 7v14\">\u003c/path>\u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\">\u003c/path>", "utensilscrossed": "\u003cpath d=\"m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8\">\u003c/path>\u003cpath d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7\">\u003c/path>\u003cpath d=\"m2.1 21.8 6.4-6.3\">\u003c/path>\u003cpath d=\"m19 5-7 7\">\u003c/path>", "moon": "\u003cpath d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\">\u003c/path>", "sunrise": "\u003cpath d=\"M12 2v8\">\u003c/path>\u003cpath d=\"m4.93 10.93 1.41 1.41\">\u003c/path>\u003cpath d=\"M2 18h2\">\u003c/path>\u003cpath d=\"M20 18h2\">\u003c/path>\u003cpath d=\"m19.07 10.93-1.41 1.41\">\u003c/path>\u003cpath d=\"M22 22H2\">\u003c/path>\u003cpath d=\"m8 6 4-4 4 4\">\u003c/path>\u003cpath d=\"M16 18a4 4 0 0 0-8 0\">\u003c/path>", "bed": "\u003cpath d=\"M2 4v16\">\u003c/path>\u003cpath d=\"M2 8h18a2 2 0 0 1 2 2v10\">\u003c/path>\u003cpath d=\"M2 17h20\">\u003c/path>\u003cpath d=\"M6 8v9\">\u003c/path>", "scale": "\u003cpath d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\">\u003c/path>\u003cpath d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\">\u003c/path>\u003cpath d=\"M7 21h10\">\u003c/path>\u003cpath d=\"M12 3v18\">\u003c/path>\u003cpath d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\">\u003c/path>", "ruler": "\u003cpath d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\">\u003c/path>\u003cpath d=\"m14.5 12.5 2-2\">\u003c/path>\u003cpath d=\"m11.5 9.5 2-2\">\u003c/path>\u003cpath d=\"m8.5 6.5 2-2\">\u003c/path>\u003cpath d=\"m17.5 15.5 2-2\">\u003c/path>", "dumbbell": "\u003cpath d=\"M14.4 14.4 9.6 9.6\">\u003c/path>\u003cpath d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\">\u003c/path>\u003cpath d=\"m21.5 21.5-1.4-1.4\">\u003c/path>\u003cpath d=\"M3.9 3.9 2.5 2.5\">\u003c/path>\u003cpath d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\">\u003c/path>", "info": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpath d=\"M12 16v-4\">\u003c/path>\u003cpath d=\"M12 8h.01\">\u003c/path>", "trianglealert": "\u003cpath d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\">\u003c/path>\u003cpath d=\"M12 9v4\">\u003c/path>\u003cpath d=\"M12 17h.01\">\u003c/path>", "copy": "\u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\">\u003c/rect>\u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\">\u003c/path>", "pencil": "\u003cpath d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\">\u003c/path>\u003cpath d=\"m15 5 4 4\">\u003c/path>", "house": "\u003cpath d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\">\u003c/path>\u003cpath d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\">\u003c/path>", "backpack": "\u003cpath d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\">\u003c/path>\u003cpath d=\"M8 10h8\">\u003c/path>\u003cpath d=\"M8 18h8\">\u003c/path>\u003cpath d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\">\u003c/path>\u003cpath d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\">\u003c/path>", "clock": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpolyline points=\"12 6 12 12 16 14\">\u003c/polyline>", "partypopper": "\u003cpath d=\"M5.8 11.3 2 22l10.7-3.79\">\u003c/path>\u003cpath d=\"M4 3h.01\">\u003c/path>\u003cpath d=\"M22 8h.01\">\u003c/path>\u003cpath d=\"M15 2h.01\">\u003c/path>\u003cpath d=\"M22 20h.01\">\u003c/path>\u003cpath d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\">\u003c/path>\u003cpath d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\">\u003c/path>\u003cpath d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\">\u003c/path>\u003cpath d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\">\u003c/path>", "trendingdown": "\u003cpolyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\">\u003c/polyline>\u003cpolyline points=\"16 17 22 17 22 11\">\u003c/polyline>", "circlecheck": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpath d=\"m9 12 2 2 4-4\">\u003c/path>"};
+const ICONS = {"camera": "\u003cpath d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\">\u003c/path>\u003ccircle cx=\"12\" cy=\"13\" r=\"3\">\u003c/circle>", "settings": "\u003cpath d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\">\u003c/path>\u003ccircle cx=\"12\" cy=\"12\" r=\"3\">\u003c/circle>", "chevronleft": "\u003cpath d=\"m15 18-6-6 6-6\">\u003c/path>", "chevronright": "\u003cpath d=\"m9 18 6-6-6-6\">\u003c/path>", "chevrondown": "\u003cpath d=\"m6 9 6 6 6-6\">\u003c/path>", "check": "\u003cpath d=\"M20 6 9 17l-5-5\">\u003c/path>", "plus": "\u003cpath d=\"M5 12h14\">\u003c/path>\u003cpath d=\"M12 5v14\">\u003c/path>", "x": "\u003cpath d=\"M18 6 6 18\">\u003c/path>\u003cpath d=\"m6 6 12 12\">\u003c/path>", "minus": "\u003cpath d=\"M5 12h14\">\u003c/path>", "calendarcheck": "\u003cpath d=\"M8 2v4\">\u003c/path>\u003cpath d=\"M16 2v4\">\u003c/path>\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\">\u003c/rect>\u003cpath d=\"M3 10h18\">\u003c/path>\u003cpath d=\"m9 16 2 2 4-4\">\u003c/path>", "calendardays": "\u003cpath d=\"M8 2v4\">\u003c/path>\u003cpath d=\"M16 2v4\">\u003c/path>\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\">\u003c/rect>\u003cpath d=\"M3 10h18\">\u003c/path>\u003cpath d=\"M8 14h.01\">\u003c/path>\u003cpath d=\"M12 14h.01\">\u003c/path>\u003cpath d=\"M16 14h.01\">\u003c/path>\u003cpath d=\"M8 18h.01\">\u003c/path>\u003cpath d=\"M12 18h.01\">\u003c/path>\u003cpath d=\"M16 18h.01\">\u003c/path>", "chartline": "\u003cpath d=\"M3 3v16a2 2 0 0 0 2 2h16\">\u003c/path>\u003cpath d=\"m19 9-5 5-4-4-3 3\">\u003c/path>", "bookopen": "\u003cpath d=\"M12 7v14\">\u003c/path>\u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\">\u003c/path>", "utensilscrossed": "\u003cpath d=\"m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8\">\u003c/path>\u003cpath d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7\">\u003c/path>\u003cpath d=\"m2.1 21.8 6.4-6.3\">\u003c/path>\u003cpath d=\"m19 5-7 7\">\u003c/path>", "moon": "\u003cpath d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\">\u003c/path>", "sunrise": "\u003cpath d=\"M12 2v8\">\u003c/path>\u003cpath d=\"m4.93 10.93 1.41 1.41\">\u003c/path>\u003cpath d=\"M2 18h2\">\u003c/path>\u003cpath d=\"M20 18h2\">\u003c/path>\u003cpath d=\"m19.07 10.93-1.41 1.41\">\u003c/path>\u003cpath d=\"M22 22H2\">\u003c/path>\u003cpath d=\"m8 6 4-4 4 4\">\u003c/path>\u003cpath d=\"M16 18a4 4 0 0 0-8 0\">\u003c/path>", "bed": "\u003cpath d=\"M2 4v16\">\u003c/path>\u003cpath d=\"M2 8h18a2 2 0 0 1 2 2v10\">\u003c/path>\u003cpath d=\"M2 17h20\">\u003c/path>\u003cpath d=\"M6 8v9\">\u003c/path>", "scale": "\u003cpath d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\">\u003c/path>\u003cpath d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\">\u003c/path>\u003cpath d=\"M7 21h10\">\u003c/path>\u003cpath d=\"M12 3v18\">\u003c/path>\u003cpath d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\">\u003c/path>", "ruler": "\u003cpath d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\">\u003c/path>\u003cpath d=\"m14.5 12.5 2-2\">\u003c/path>\u003cpath d=\"m11.5 9.5 2-2\">\u003c/path>\u003cpath d=\"m8.5 6.5 2-2\">\u003c/path>\u003cpath d=\"m17.5 15.5 2-2\">\u003c/path>", "dumbbell": "\u003cpath d=\"M14.4 14.4 9.6 9.6\">\u003c/path>\u003cpath d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\">\u003c/path>\u003cpath d=\"m21.5 21.5-1.4-1.4\">\u003c/path>\u003cpath d=\"M3.9 3.9 2.5 2.5\">\u003c/path>\u003cpath d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\">\u003c/path>", "info": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpath d=\"M12 16v-4\">\u003c/path>\u003cpath d=\"M12 8h.01\">\u003c/path>", "trianglealert": "\u003cpath d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\">\u003c/path>\u003cpath d=\"M12 9v4\">\u003c/path>\u003cpath d=\"M12 17h.01\">\u003c/path>", "copy": "\u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\">\u003c/rect>\u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\">\u003c/path>", "pencil": "\u003cpath d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\">\u003c/path>\u003cpath d=\"m15 5 4 4\">\u003c/path>", "house": "\u003cpath d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\">\u003c/path>\u003cpath d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\">\u003c/path>", "backpack": "\u003cpath d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\">\u003c/path>\u003cpath d=\"M8 10h8\">\u003c/path>\u003cpath d=\"M8 18h8\">\u003c/path>\u003cpath d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\">\u003c/path>\u003cpath d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\">\u003c/path>", "clock": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpolyline points=\"12 6 12 12 16 14\">\u003c/polyline>", "partypopper": "\u003cpath d=\"M5.8 11.3 2 22l10.7-3.79\">\u003c/path>\u003cpath d=\"M4 3h.01\">\u003c/path>\u003cpath d=\"M22 8h.01\">\u003c/path>\u003cpath d=\"M15 2h.01\">\u003c/path>\u003cpath d=\"M22 20h.01\">\u003c/path>\u003cpath d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\">\u003c/path>\u003cpath d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\">\u003c/path>\u003cpath d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\">\u003c/path>\u003cpath d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\">\u003c/path>", "trendingdown": "\u003cpolyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\">\u003c/polyline>\u003cpolyline points=\"16 17 22 17 22 11\">\u003c/polyline>", "circlecheck": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpath d=\"m9 12 2 2 4-4\">\u003c/path>"};
 const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -341,6 +366,7 @@ const fv = f => V(f.k, f.p, f.g, f.c);
 const per100 = (k, p, g, c) => gramas => V(k * gramas / 100, p * gramas / 100, g * gramas / 100, c * gramas / 100);
 const ARROZ = per100(128, 2.5, 0.2, 28.1), FEIJAO = per100(76, 4.8, 0.5, 13.6);
 const SALADA = V(91, 1, 8.2, 3.5), FRUTA = V(90, 1, 0.3, 23), AMEND = V(152, 5.6, 13.5, 4.7), FRANGO = V(196, 37.8, 3.8, 0);
+const AVEIA = V(118, 4.2, 2.6, 20), FARINHA = V(110, 0.4, 0.1, 26.8), SUCO = V(99, 2.1, 0.3, 22.8);
 
 const FOODS = {
   ovos: {n: 'Ovos', q: '3 unidades', k: 219, p: 20, g: 14.3, c: 0.9},
@@ -367,46 +393,56 @@ const SIZE = {
   media: {n: 'Média', k: '~1.400 kcal', v: V(1400, 45, 60, 170), ex: 'Referência: 3 fatias de pizza e 2 latas de cerveja'},
   grande: {n: 'Grande', k: '~2.000 kcal', v: V(2000, 60, 85, 235), ex: 'Referência: ceia farta, rodízio ou 5 fatias de pizza e 1 lata'},
 };
-const EXTRA = {fruta: {n: 'fruta', v: FRUTA}, amend: {n: 'amendoim (25 g)', v: AMEND}};
+const EXTRA = {
+  fruta: {n: 'fruta', v: () => FRUTA},
+  aveia: {n: 'aveia no shake (30 g)', v: () => AVEIA, need: 'sh'},
+  farinha: {n: 'farinha de mandioca (2 colheres)', v: () => FARINHA, need: 'pl'},
+  suco: {n: 'suco de laranja (300 ml)', v: () => SUCO},
+  meia: {n: 'meia porção de proteína', v: (F, s) => mul(PROT[s.pr].v, 0.5), need: 'pr'},
+  shake: {n: 'shake', v: F => add(fv(F.leite), fv(F.whey))},
+  amend: {n: 'amendoim (25 g)', v: () => AMEND},
+};
+const xOk = (x, s) => { const e = EXTRA[x], o = OPT[s.o]; if (!e || !o || s.o === 'pulei' || s.o === 'livre') return false; return !e.need || !!o[e.need]; };
 
 const OPT = {
-  crep: {n: 'Crepioca e shake', d: 'Crepioca de 3 ovos com 10–15 g de goma e requeijão light, mais 200 ml de leite integral com 1 medida de whey', v: F => add(fv(F.ovos), fv(F.goma), fv(F.req), fv(F.leite), fv(F.whey))},
+  crep: {n: 'Crepioca e shake', d: 'Crepioca de 3 ovos com 10–15 g de goma e requeijão light, mais 200 ml de leite integral com 1 medida de whey', sh: 1, v: F => add(fv(F.ovos), fv(F.goma), fv(F.req), fv(F.leite), fv(F.whey))},
+  soshake: {n: 'Só o shake', d: '200 ml de leite integral com 1 medida de whey; a crepioca pode ir para o lanche', sh: 1, v: F => add(fv(F.leite), fv(F.whey))},
   crep1: {n: 'Só a crepioca', d: 'Crepioca de 3 ovos com goma e requeijão light, sem o shake', v: F => add(fv(F.ovos), fv(F.goma), fv(F.req))},
-  shake: {n: 'Shake', d: '200 ml de leite integral com 1 medida (31 g) de whey', v: F => add(fv(F.leite), fv(F.whey))},
+  shake: {n: 'Shake', d: '200 ml de leite integral com 1 medida (31 g) de whey', sh: 1, v: F => add(fv(F.leite), fv(F.whey))},
   nwhey: {n: 'Natural Whey', d: '1 unidade; só em casa, porque precisa de geladeira', v: F => fv(F.nwhey)},
-  casa: {n: 'Prato em casa', d: 'Porção de proteína, 250 g de arroz, 200 g de feijão e salada com fio de azeite', pr: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(250), FEIJAO(200), SALADA)},
-  enx: {n: 'Prato enxuto', d: 'Porção de proteína, salada com fio de azeite e 100 g de arroz', pr: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(100), SALADA)},
-  self: {n: 'Self-service', d: 'Prato de ~600 g: ~150 g de grelhado, ~200 g de arroz, ~150 g de feijão e salada', tip: 'Monte nesta ordem: proteína, arroz e feijão, salada. Fritura, farofa, molho cremoso ou maionese: no máximo 1 colher, porque os mesmos 600 g podem passar de 1.000 kcal.', v: () => V(720, 60, 22, 70)},
-  pf: {n: 'PF com grelhado', d: 'Grelhado, arroz, feijão e salada', tip: 'Monte nesta ordem: proteína, arroz e feijão, salada.', v: () => V(800, 45, 27, 95)},
-  pff: {n: 'PF com fritas', d: 'PF com ~100 g de batata frita', tip: 'Dá para trocar as fritas por salada ou legumes, ou comer metade.', v: () => V(1070, 50, 40, 131)},
-  sobras: {n: 'Sobras', d: 'Porção de proteína, 200 g de arroz e 100 g de feijão', pr: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(200), FEIJAO(100))},
+  casa: {n: 'Prato em casa', d: 'Porção de proteína, 150 g de arroz, 100 g de feijão e salada com fio de azeite', pr: 1, pl: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(150), FEIJAO(100), SALADA)},
+  enx: {n: 'Prato enxuto', d: 'Porção de proteína, salada com fio de azeite e 100 g de arroz', pr: 1, pl: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(100), SALADA)},
+  self: {n: 'Self-service', d: 'Prato de ~500 g: ~150 g de grelhado, ~150 g de arroz, ~100 g de feijão e salada', pl: 1, tip: 'Monte nesta ordem: proteína, arroz e feijão, salada. Fritura, farofa pronta, molho cremoso ou maionese: no máximo 1 colher, porque somam fácil 300 kcal ao prato.', v: () => V(600, 56, 20, 49)},
+  pf: {n: 'PF com grelhado', d: 'Grelhado e salada, comendo até 150 g de arroz e 100 g de feijão', pl: 1, tip: 'Monte nesta ordem: proteína, arroz e feijão, salada. O arroz e o feijão que passarem da sua medida ficam no prato.', v: () => V(600, 40, 23, 60)},
+  pff: {n: 'PF com fritas', d: 'PF com ~100 g de batata frita, comendo até 150 g de arroz e 100 g de feijão', pl: 1, tip: 'Dá para trocar as fritas por salada ou legumes, ou comer metade.', v: () => V(870, 45, 36, 96)},
+  sobras: {n: 'Sobras', d: 'Porção de proteína, 150 g de arroz e 100 g de feijão', pr: 1, pl: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(150), FEIJAO(100))},
   atum: {n: 'Sanduíche de atum', d: '1 lata de atum Gomes da Costa, pão de forma e 1 colher de requeijão light', b: 1, a: 1, v: (F, s) => add(fv(s.a === 'verde' ? F.atum2 : F.atum), mul(fv(F.pao), s.b), fv(F.req))},
   frango: {n: 'Sanduíche de frango', d: '120 g de frango desfiado, pão de forma e 1 colher de requeijão light', b: 1, v: (F, s) => add(FRANGO, mul(fv(F.pao), s.b), fv(F.req))},
   livre: {n: 'Livre', d: 'Escolha livre, do tamanho de uma refeição', sz: 1, tip: 'Álcool alternado com água. Rodízio não é o padrão.', v: (F, s) => SIZE[s.s].v},
   pulei: {n: 'Não comi', d: 'Fica fora da conta do dia', v: () => V()},
 };
 const TPL = {
-  cafe: {n: 'Café da manhã', o: ['crep', 'crep1', 'pulei'], x: ['fruta']},
-  cheg: {n: 'Café ao chegar', o: ['crep', 'crep1', 'pulei'], x: ['fruta']},
-  lanche: {n: 'Lanche', o: ['shake', 'nwhey', 'pulei'], x: ['fruta', 'amend']},
-  almoco: {n: 'Almoço', o: ['casa', 'self', 'pf', 'pff', 'livre', 'pulei'], x: ['fruta']},
-  enx: {n: 'Almoço', o: ['enx', 'casa', 'self', 'pf', 'pulei'], x: ['fruta']},
-  princ: {n: 'Refeição principal', o: ['casa', 'sobras', 'self', 'pf', 'pulei'], x: ['fruta']},
-  jantar: {n: 'Jantar', o: ['sobras', 'atum', 'frango', 'livre', 'pulei'], x: ['fruta', 'amend']},
+  cafe: {n: 'Café da manhã', o: ['crep', 'soshake', 'crep1', 'pulei'], x: ['fruta', 'aveia']},
+  cheg: {n: 'Café ao chegar', o: ['crep', 'soshake', 'crep1', 'pulei'], x: ['fruta', 'aveia']},
+  lanche: {n: 'Lanche', o: ['shake', 'crep', 'nwhey', 'crep1', 'pulei'], x: ['fruta', 'aveia', 'amend']},
+  almoco: {n: 'Almoço', o: ['casa', 'self', 'pf', 'pff', 'livre', 'pulei'], x: ['fruta', 'farinha', 'suco', 'meia']},
+  enx: {n: 'Almoço', o: ['enx', 'casa', 'self', 'pf', 'pulei'], x: ['fruta', 'farinha', 'suco']},
+  princ: {n: 'Refeição principal', o: ['casa', 'sobras', 'self', 'pf', 'pulei'], x: ['fruta', 'farinha', 'suco', 'meia']},
+  jantar: {n: 'Jantar', o: ['sobras', 'atum', 'frango', 'livre', 'pulei'], x: ['fruta', 'farinha', 'meia', 'amend']},
   ceia: {n: 'Ceia', o: ['livre', 'sobras', 'atum', 'pulei'], x: []},
   madr: {n: 'Shake no plantão', o: ['shake', 'pulei'], x: ['fruta']},
-  refor: {n: 'Lanche reforçado', o: ['atum', 'frango', 'shake', 'nwhey'], x: ['fruta', 'amend']},
-  cheg2: {n: 'Ao chegar em casa', o: ['shake', 'atum', 'frango', 'pulei'], x: ['fruta']},
+  refor: {n: 'Lanche reforçado', o: ['atum', 'frango', 'shake', 'crep', 'nwhey'], x: ['fruta', 'aveia', 'amend']},
+  cheg2: {n: 'Ao chegar em casa', o: ['shake', 'atum', 'frango', 'pulei'], x: ['fruta', 'aveia']},
 };
 const DT = {
-  rot: {n: 'Rotina no HNSA', cls: 'rot', sh: [7, 14], note: 'Shake por volta das 10 h e almoço em casa às 14–15 h. Natural Whey à tarde, se bater fome.', m: [['cafe', '06:00'], ['lanche', '10:00', {x: ['fruta']}], ['almoco', '14:30', {o: 'casa', x: ['fruta']}], ['jantar', '20:30']]},
-  casa: {n: 'Dia em casa', cls: 'casa', note: 'Dia-modelo: café e lanche fixos, almoço e jantar com porção de proteína.', m: [['cafe', '09:00'], ['almoco', '13:00', {o: 'casa', x: ['fruta']}], ['lanche', '17:00', {x: ['fruta']}], ['jantar', '20:30']]},
-  dia: {n: 'Plantão diurno', cls: 'dia', sh: [7, 19], note: 'Shaker com whey e leite UHT de 200 ml na mochila. Almoço no refeitório ou restaurante com as regras do PF.', m: [['cafe', '06:00'], ['almoco', '12:00', {o: 'pf', x: ['fruta']}], ['lanche', '16:00', {x: ['fruta']}], ['jantar', '20:00']]},
-  noite: {n: 'Plantão noturno', cls: 'noite', sh: [19, 7], note: 'Refeição principal antes de sair. De madrugada, só o shake. Se dormir até tarde, marque o café como não comido.', m: [['cafe', '09:30'], ['almoco', '13:30', {o: 'casa'}], ['princ', '17:30', {o: 'casa'}], ['madr', '00:30']]},
-  pos: {n: 'Pós-noturno', cls: 'pos', tail: [0, 7], sl: [8, 13], note: 'Café fixo ao chegar e depois dormir. Hoje, sem buscar déficit.', m: [['cheg', '07:30'], ['almoco', '14:00', {o: 'casa', x: ['fruta']}], ['lanche', '17:30', {x: ['fruta']}], ['jantar', '20:30']]},
-  inter: {n: 'Plantão intermediário', cls: 'inter', sh: [17, 23], note: 'Café, treino e almoço em casa; lanche reforçado às 16 h.', m: [['cafe', '08:00'], ['almoco', '12:30', {o: 'casa', x: ['fruta']}], ['refor', '16:00', {o: 'atum', x: ['fruta']}], ['cheg2', '23:30']]},
-  ceia: {n: 'Ceia', cls: 'festa', note: 'Café e lanche fixos e almoço enxuto; a ceia é a refeição livre. Álcool alternado com água.', m: [['cafe', '08:00'], ['enx', '13:00', {pr: 'coxa'}], ['lanche', '17:00', {x: ['fruta']}], ['ceia', '22:00', {o: 'livre', s: 'grande'}]]},
-  festa: {n: 'Festa', cls: 'festa', note: 'Almoço livre; jantar normal, com sobras da ceia (peru, chester, pernil ou lombo) como porção de proteína.', m: [['cafe', '09:00'], ['almoco', '13:00', {o: 'livre', s: 'media'}], ['lanche', '17:00', {x: ['fruta']}], ['jantar', '20:30', {o: 'sobras', pr: 'peru'}]]},
+  rot: {n: 'Rotina no HNSA', cls: 'rot', sh: [7, 14], note: 'Shake por volta das 10 h e almoço em casa às 14–15 h. Natural Whey à tarde, se bater fome.', m: [['cafe', '06:00'], ['lanche', '10:00', {x: ['fruta', 'aveia']}], ['almoco', '14:30', {o: 'casa', x: ['fruta', 'farinha']}], ['jantar', '20:30']]},
+  casa: {n: 'Dia em casa', cls: 'casa', note: 'Dia-modelo: café e lanche fixos, almoço e jantar com porção de proteína.', m: [['cafe', '09:00'], ['almoco', '13:00', {o: 'casa', x: ['fruta', 'farinha']}], ['lanche', '17:00', {x: ['fruta', 'aveia']}], ['jantar', '20:30']]},
+  dia: {n: 'Plantão diurno', cls: 'dia', sh: [7, 19], note: 'Shaker com whey e leite UHT de 200 ml na mochila. Almoço no refeitório ou restaurante com as regras do PF.', m: [['cafe', '06:00'], ['almoco', '12:00', {o: 'pf', x: ['fruta', 'farinha']}], ['lanche', '16:00', {x: ['fruta', 'aveia']}], ['jantar', '20:00']]},
+  noite: {n: 'Plantão noturno', cls: 'noite', sh: [19, 7], note: 'Refeição principal antes de sair. De madrugada, só o shake. Se dormir até tarde, marque o café como não comido.', m: [['cafe', '09:30'], ['almoco', '13:30', {o: 'casa', x: ['fruta', 'farinha']}], ['princ', '17:30', {o: 'casa', x: ['farinha']}], ['madr', '00:30']]},
+  pos: {n: 'Pós-noturno', cls: 'pos', tail: [0, 7], sl: [8, 13], note: 'Café fixo ao chegar e depois dormir. Hoje, sem buscar déficit.', m: [['cheg', '07:30'], ['almoco', '14:00', {o: 'casa', x: ['fruta', 'farinha']}], ['lanche', '17:30', {x: ['fruta', 'aveia']}], ['jantar', '20:30']]},
+  inter: {n: 'Plantão intermediário', cls: 'inter', sh: [17, 23], note: 'Café, treino e almoço em casa; lanche reforçado às 16 h.', m: [['cafe', '08:00'], ['almoco', '12:30', {o: 'casa', x: ['fruta', 'farinha']}], ['refor', '16:00', {o: 'atum', x: ['fruta']}], ['cheg2', '23:30']]},
+  ceia: {n: 'Ceia', cls: 'festa', note: 'Café e lanche fixos e almoço enxuto; a ceia é a refeição livre. Álcool alternado com água.', m: [['cafe', '08:00'], ['enx', '13:00', {pr: 'coxa'}], ['lanche', '17:00', {x: ['fruta', 'aveia']}], ['ceia', '22:00', {o: 'livre', s: 'grande'}]]},
+  festa: {n: 'Festa', cls: 'festa', note: 'Almoço livre; jantar normal, com sobras da ceia (peru, chester, pernil ou lombo) como porção de proteína.', m: [['cafe', '09:00'], ['almoco', '13:00', {o: 'livre', s: 'media'}], ['lanche', '17:00', {x: ['fruta', 'aveia']}], ['jantar', '20:30', {o: 'sobras', pr: 'peru'}]]},
 };
 const EDIT_TYPES = ['rot', 'casa', 'dia', 'noite', 'pos', 'inter'];
 
@@ -433,6 +469,7 @@ J(25, 'inter', 'UPA'); J(26, 'dia', 'Poli', {fr: 1}); J(27, 'casa', null, {lb: '
 J(29, 'pos', null, {fr: 1}); J(30, 'casa', null, {lb: 'Folga', fr: 1}); J(31, 'casa', null, {lb: 'Folga', nt: 'Último dia do estágio de urgência e emergência.'});
 
 /* ---------- armazenamento ---------- */
+const AI = {fn: null, img: false, web: false};
 const Store = {mode: 'loading', col: null, ready: false, docs: {}, dirty: {}, saving: {}, again: {}, timers: {}};
 const LSK = 'dieta-recomp-v1';
 let syncState = 'conn', loadT = null;
@@ -511,6 +548,7 @@ async function connect() {
   if (!c && window.self === window.top) return useLocal();
   for (let i = 0; !c && i < 10; i++) { await sleep(150); c = window.claude; }
   if (!c || typeof c.use !== 'function') return useLocal();
+  c.use('sample').then(sm => { if (!sm) return null; AI.fn = sm; return typeof sm.limits === 'function' ? sm.limits().then(l => { AI.img = !!(l && l.images); AI.web = !!(l && l.webSearch); }) : null; }).catch(() => {});
   let db = null, user = null, uid = null;
   try { [db, user] = await Promise.all([c.use('db'), c.use('user')]); } catch (e) {}
   try { uid = user ? await user.id() : null; } catch (e) {}
@@ -550,19 +588,19 @@ function planOf(k) {
   const meals = T.m.map(([slot, time, def], i) => ({slot, time, i, def: fr && slot === 'jantar' ? {o: 'livre', s: 'media'} : Object.assign({}, def || {}, slot === 'jantar' && c.jd && !ov ? {o: c.jd} : {})}));
   return {k, t, T, c, st, fr, ov, meals};
 }
-function selOf(P, m) {
-  const sv = (P.st.m || {})[m.slot] || {}, d = m.def, tp = TPL[m.slot];
-  const s = {o: sv.o || d.o || tp.o[0], pr: sv.pr || d.pr || null, b: sv.b === 2 ? 2 : 3, a: sv.a === 'verde' ? 'verde' : 'azul', s: sv.s || d.s || 'media', x: Array.isArray(sv.x) ? sv.x.filter(x => EXTRA[x]) : (d.x || []), d: !!sv.d};
+function selOf(P, m, noSaved) {
+  const sv = noSaved ? {} : ((P.st.m || {})[m.slot] || {}), d = m.def, tp = TPL[m.slot];
+  const s = {o: sv.o || d.o || tp.o[0], pr: sv.pr || d.pr || null, b: [2, 3, 4].includes(sv.b) ? sv.b : 3, a: sv.a === 'verde' ? 'verde' : 'azul', s: sv.s || d.s || 'media', x: (Array.isArray(sv.x) ? sv.x : (d.x || [])).filter(x => EXTRA[x]), d: !!sv.d};
   if (!OPT[s.o]) s.o = tp.o[0];
   if (!s.pr) {
     s.pr = 'coxa';
-    if (s.o === 'sobras') { const L = P.meals.find(x => x !== m && (x.slot === 'almoco' || x.slot === 'enx')); if (L) { const ls = selOf(P, L); if (OPT[ls.o].pr) s.pr = ls.pr; } }
+    if (s.o === 'sobras') { const L = P.meals.find(x => x !== m && (x.slot === 'almoco' || x.slot === 'enx')); if (L) { const ls = selOf(P, L, noSaved); if (OPT[ls.o].pr) s.pr = ls.pr; } }
   }
   if (!PROT[s.pr]) s.pr = 'coxa';
   if (!SIZE[s.s]) s.s = 'media';
   return s;
 }
-function valOf(s) { if (s.o === 'pulei') return V(); const F = foods(); let v = OPT[s.o].v(F, s); s.x.forEach(x => { v = add(v, EXTRA[x].v); }); return v; }
+function valOf(s, F) { if (s.o === 'pulei') return V(); F = F || foods(); let v = OPT[s.o].v(F, s); s.x.forEach(x => { if (xOk(x, s)) v = add(v, EXTRA[x].v(F, s)); }); return v; }
 const QUICK = [
   ['shake', 'Shake', F => add(fv(F.leite), fv(F.whey))],
   ['nwhey', 'Natural Whey', F => fv(F.nwhey)],
@@ -570,13 +608,15 @@ const QUICK = [
   ['fruta', 'Fruta', () => FRUTA],
   ['amend', 'Amendoim, 25 g', () => AMEND],
   ['paoreq', 'Pão com requeijão', F => add(fv(F.pao), fv(F.req))],
+  ['sandatum', 'Sanduíche de atum', F => OPT.atum.v(F, {a: 'azul', b: 3})],
+  ['sandfrango', 'Sanduíche de frango', F => OPT.frango.v(F, {b: 3})],
   ['salg', 'Salgado de lanchonete', () => V(300, 8, 16, 31)],
   ['doce', 'Doce ou sobremesa', () => V(250, 3, 11, 35)],
   ['cerv', 'Cerveja, 1 lata', () => V(150, 1.6, 0, 12)],
   ['refri', 'Refrigerante, 1 lata', () => V(140, 0, 0, 35)],
 ];
 const QM = {}; QUICK.forEach(q => { QM[q[0]] = q; });
-const xVal = e => e.q && QM[e.q] ? QM[e.q][2](foods()) : V(num(e.k, 0), num(e.p, 0), 0, 0);
+const xVal = e => e.q && QM[e.q] ? QM[e.q][2](foods()) : V(num(e.k, 0), num(e.p, 0), num(e.g, 0), num(e.c, 0));
 const xName = e => e.q && QM[e.q] ? QM[e.q][1] : (e.n ? String(e.n) : 'Outro');
 function dayT(k) {
   const P = planOf(k);
@@ -710,7 +750,8 @@ function whatText(s) {
   if (o.b) parts.push(`${s.b} fatias de pão`);
   if (o.sz) parts.push(`tamanho ${SIZE[s.s].n.toLowerCase()}`);
   let t = parts.join(', ');
-  if (s.x.length && s.o !== 'pulei') t += ' + ' + s.x.map(x => EXTRA[x].n).join(' + ');
+  const xs = s.x.filter(x => xOk(x, s));
+  if (xs.length) t += ' + ' + xs.map(x => x === 'meia' ? `meia porção de ${PROT[s.pr].n.toLowerCase()}` : EXTRA[x].n).join(' + ');
   return t;
 }
 function panelHTML(P, m, s) {
@@ -718,9 +759,10 @@ function panelHTML(P, m, s) {
   let h = `<div class="chips" role="group" aria-label="O que foi">${tp.o.map(id => chip('opt', id, OPT[id].n, s.o === id)).join('')}</div>`;
   if (o.pr) h += `<p class="lbl">Proteína, porção de ~45 g</p><div class="chips">${Object.keys(PROT).filter(id => !PROT[id].festa || festa).map(id => chip('pr', id, `${PROT[id].n}<small>${PROT[id].q}</small>`, s.pr === id)).join('')}</div>`;
   if (o.a) h += `<p class="lbl">Atum</p><div class="chips">${chip('a', 'azul', 'Lata azul<small>ao natural</small>', s.a === 'azul')}${chip('a', 'verde', 'Lata verde<small>com óleo</small>', s.a === 'verde')}</div>`;
-  if (o.b) h += `<p class="lbl">Pão</p><div class="chips">${chip('b', 2, '2 fatias', s.b === 2)}${chip('b', 3, '3 fatias', s.b === 3)}</div>`;
+  if (o.b) h += `<p class="lbl">Pão</p><div class="chips">${[2, 3, 4].map(n => chip('b', n, `${n} fatias`, s.b === n)).join('')}</div>`;
   if (o.sz) h += `<p class="lbl">Tamanho</p><div class="chips">${Object.keys(SIZE).map(id => chip('s', id, `${SIZE[id].n}<small>${SIZE[id].k}</small>`, s.s === id)).join('')}</div><p class="desc">${SIZE[s.s].ex}.</p>`;
-  if (tp.x.length && s.o !== 'pulei') h += `<p class="lbl">Junto</p><div class="chips">${tp.x.map(x => chip('x', x, `+ ${EXTRA[x].n}`, s.x.includes(x), true)).join('')}</div>`;
+  const xs = [...new Set(tp.x.concat(s.x))].filter(x => xOk(x, s));
+  if (xs.length) h += `<p class="lbl">Junto</p><div class="chips">${xs.map(x => chip('x', x, `+ ${x === 'meia' ? `meia porção de ${PROT[s.pr].n.toLowerCase()}` : EXTRA[x].n}`, s.x.includes(x), true)).join('')}</div>`;
   h += `<p class="desc">${o.d}.</p>`;
   if (o.tip) h += `<p class="tip">${ic('info')}<span>${o.tip}</span></p>`;
   return h;
@@ -733,7 +775,7 @@ function mealHTML(P, r) {
 <button type="button" class="ml-chk" data-act="done" aria-pressed="${s.d}" aria-label="${s.d ? 'Desmarcar' : 'Marcar'} ${tp.n.toLowerCase()} como feito">${ic('check')}</button>
 ${open ? `<div class="ml-p">${panelHTML(P, m, s)}</div>` : ''}</li>`;
 }
-function notesHTML(P, T) {
+function notesHTML(P, T, hasAdv) {
   const out = [], k = P.k, ev = P.t === 'ceia' || P.t === 'festa';
   const main = (P.c.nt && !P.ov) ? P.c.nt : P.T.note;
   if (ev) out.push(['free', 'partypopper', main]);
@@ -746,14 +788,111 @@ function notesHTML(P, T) {
   const pv = k > START ? planOf(addD(k, -1)) : null;
   if (pv && (pv.t === 'ceia' || pv.t === 'festa') && !ev) out.push(['', 'scale', 'Balança alta nos 2–3 dias depois de uma festa é esperada: não compensar com jejum; vale a média da semana.']);
   if (!ev && T.plan.g < cfg().g - 0.5) out.push(['warn', 'trianglealert', `Gordura planejada de ~${gr(T.plan.g)} g, abaixo do piso de ${cfg().g} g: coxa, sobrecoxa ou lombo numa das refeições, ou 25 g de amendoim.`]);
-  if (k === today() && new Date().getHours() >= 17 && T.plan.p < cfg().p - 4) out.push(['warn', 'trianglealert', `A proteína planejada de hoje fecha em ~${gr(T.plan.p)} g. Um shake antes de dormir completa.`, 'addshake']);
+  if (!hasAdv && k === today() && new Date().getHours() >= 17 && T.plan.p < cfg().p - 4) out.push(['warn', 'trianglealert', `A proteína planejada de hoje fecha em ~${gr(T.plan.p)} g. Um shake antes de dormir completa.`, 'addshake']);
   const F = foods(), tbc = ['whey', 'atum'].filter(id => F[id].tbc && !F[id].ok);
   const res = out.slice(0, 4);
   if (tbc.length) res.push(['', 'pencil', `Valores ${tbc.length > 1 ? 'do whey e do atum' : tbc[0] === 'whey' ? 'do whey' : 'do atum'} ainda provisórios.`, 'openset']);
   return res.map(([cl, i, t, act]) => `<p class="note ${cl}">${ic(i)}<span>${t}${act ? ` <button type="button" class="lnk" data-act="${act}">${act === 'openset' ? 'Corrigir pelo rótulo' : 'Adicionar shake'}</button>` : ''}</span></p>`).join('');
 }
+
+/* ---------- balanço do dia ---------- */
+const subV = (a, b) => V(a.k - b.k, a.p - b.p, a.g - b.g, a.c - b.c);
+const hOf = (P, m) => { const [hh, mm] = m.time.split(':').map(Number); let h = hh + mm / 60; if (P.t === 'noite' && h < 6) h += 24; return h; };
+const PARA = {lanche: 'o lanche', refor: 'o lanche reforçado', cheg2: 'quando chegar em casa', madr: 'o shake do plantão'};
+function refT(P) { const F = foods(); let t = V(); P.meals.forEach(m => { t = add(t, valOf(selOf(P, m, true), F)); }); return t; }
+function advise(T) {
+  const P = T.P, k = P.k, c = cfg(), F = foods(), ref = refT(P), cur = T.plan;
+  const dK = cur.k - ref.k, dP = cur.p - ref.p;
+  if (Math.abs(dK) < 120 && dP > -10) return null;
+  const ev = t => Math.abs(t.k - ref.k) / 100 + Math.abs(Math.min(0, t.p - ref.p)) / 8 + Math.abs(Math.min(0, t.g - c.g)) / 6;
+  const past = k < today();
+  const doneH = T.rows.filter(r => r.s.d).map(r => hOf(P, r.m)), lastH = doneH.length ? Math.max(...doneH) : -1;
+  const pend = past ? [] : T.rows.filter(r => !r.s.d && r.s.o !== 'pulei' && hOf(P, r.m) > lastH);
+  const bf = T.rows.find(r => r.m.slot === 'cafe' || r.m.slot === 'cheg');
+  const crepMissing = !!bf && (bf.s.o === 'soshake' || bf.s.o === 'pulei');
+  const cands = [];
+  for (const r of pend) {
+    const {m, s} = r, o = OPT[s.o], nm = TPL[m.slot].n, base = valOf(s, F), isBf = bf && bf.m.slot === m.slot;
+    const mk = (label, grp, mut) => { const s2 = clone(s); mut(s2); cands.push({slot: m.slot, label, grp, mut, dv: subV(valOf(s2, F), base)}); };
+    const hasX = x => s.x.includes(x) && xOk(x, s);
+    const addx = x => y => { y.x = y.x.filter(z => z !== x).concat([x]); };
+    const remx = x => y => { y.x = y.x.filter(z => z !== x); };
+    if ((s.o === 'shake' || s.o === 'soshake') && !isBf) mk(crepMissing ? `Levar a crepioca para ${PARA[m.slot] || 'o ' + nm.toLowerCase()}` : `${nm}: crepioca e shake`, 'o', y => { y.o = 'crep'; });
+    if (s.o !== 'livre' && !hasX('shake')) mk(o.sh ? `${nm}: + 1 shake extra` : `${nm}: + 1 shake`, 'x:shake', addx('shake'));
+    if (o.pr && !hasX('meia')) mk(`${nm}: + meia porção de ${PROT[s.pr].n.toLowerCase()}`, 'x:meia', addx('meia'));
+    if (o.sh && !hasX('aveia')) mk(`${nm}: + 30 g de aveia no shake`, 'x:aveia', addx('aveia'));
+    if (o.pl && !hasX('farinha')) mk(`${nm}: + 2 colheres de farinha de mandioca`, 'x:farinha', addx('farinha'));
+    if (o.pl && !hasX('suco')) mk(`${nm}: + 1 copo de suco de laranja`, 'x:suco', addx('suco'));
+    if (s.o !== 'livre' && !hasX('fruta')) mk(`${nm}: + 1 fruta`, 'x:fruta', addx('fruta'));
+    if (o.b && s.b < 4) mk(`${nm}: ${s.b + 1} fatias de pão`, 'b', y => { y.b = s.b + 1; });
+    if (cur.g < c.g + 8 && s.o !== 'livre' && !hasX('amend')) mk(`${nm}: + 25 g de amendoim`, 'x:amend', addx('amend'));
+    s.x.filter(x => xOk(x, s)).forEach(x => mk(`${nm}: sem ${x === 'meia' ? 'a meia porção extra' : EXTRA[x].n}`, 'x:' + x, remx(x)));
+    if (o.b && s.b > 2) mk(`${nm}: ${s.b - 1} fatias de pão`, 'b', y => { y.b = s.b - 1; });
+    if (s.o === 'sobras') mk(`${nm}: sanduíche de atum no lugar das sobras`, 'o', y => { y.o = 'atum'; y.a = 'azul'; y.b = 3; });
+    if (s.o === 'crep' && !isBf) mk(`${nm}: só o shake, sem a crepioca`, 'o', y => { y.o = 'shake'; });
+    if (s.o === 'livre' && s.s !== 'leve') mk(`${nm}: refeição livre ${s.s === 'grande' ? 'média' : 'leve'}`, 's', y => { y.s = s.s === 'grande' ? 'media' : 'leve'; });
+  }
+  if (k === today()) [['sandatum', 'Somar 1 sanduíche de atum'], ['shake', 'Somar 1 shake'], ['nwhey', 'Somar 1 Natural Whey'], ['fruta', 'Somar 1 fruta'], ['paoreq', 'Somar 1 fatia de pão com requeijão']].forEach(([q, label]) => cands.push({q, label, grp: 'q:' + q, dv: QM[q][2](F)}));
+  let tot = cur, d = ev(cur);
+  const picks = [];
+  for (let it = 0; it < 3 && d > 1.2; it++) {
+    let best = null, bd = d - 0.35;
+    for (const cd of cands) {
+      if (picks.includes(cd)) continue;
+      if (picks.some(pk => pk.slot && pk.slot === cd.slot && (pk.grp === cd.grp || pk.grp === 'o' || cd.grp === 'o'))) continue;
+      const t2 = add(tot, cd.dv);
+      if (cd.dv.p < 0 && t2.p < c.p) continue;
+      const d2 = ev(t2) + (cd.q ? 0.2 : 0);
+      if (d2 < bd) { bd = d2; best = cd; }
+    }
+    if (!best) break;
+    picks.push(best); tot = add(tot, best.dv); d = ev(tot);
+  }
+  return {ref, cur, picks, after: tot, pend: pend.length, past};
+}
+function applyPicks(k, picks) {
+  if (!picks.length) return;
+  const P = planOf(k), bySlot = {}, quick = picks.filter(pk => pk.q);
+  picks.forEach(pk => { if (pk.slot) (bySlot[pk.slot] = bySlot[pk.slot] || []).push(pk); });
+  editDay(k, 'm', st => {
+    st.m = st.m || {};
+    Object.keys(bySlot).forEach(slot => {
+      const m = P.meals.find(x => x.slot === slot); if (!m) return;
+      const eff = selOf(P, m), tmp = Object.assign({}, eff, {x: eff.x.slice()}), cur = Object.assign({}, st.m[slot] || {});
+      bySlot[slot].forEach(pk => pk.mut(tmp));
+      freeze(cur, tmp);
+      st.m[slot] = cur;
+    });
+    if (quick.length) st.x = (Array.isArray(st.x) ? st.x : []).concat(quick.map(pk => ({q: pk.q, at: Date.now()})));
+  });
+  if (quick.length && Store.dirty['d' + k]) Store.dirty['d' + k].add('x');
+}
+function adviceBlock(T) {
+  const A = advise(T);
+  if (!A) return {card: '', line: ''};
+  const {ref, cur, picks, after, past} = A, dk = cur.k - ref.k, dp = cur.p - ref.p;
+  const sg = (v, f) => `${v > 0.5 ? '+' : v < -0.5 ? '−' : ''}${f(Math.abs(v))}`;
+  const kpart = dk >= 120 ? `~${kc(dk)} kcal acima` : dk <= -120 ? `~${kc(-dk)} kcal abaixo` : '';
+  const ppart = dp <= -10 ? `~${gr(-dp)} g de proteína a menos` : '';
+  const lead = kpart && ppart ? `O dia está ${kpart} do plano, com ${ppart}.` : kpart ? `O dia está ${kpart} do plano.` : `O dia tem ${ppart} que o plano.`;
+  const cell = (lab, v, f, u) => `<div>${lab}<b>${sg(v, f)} ${u}</b></div>`;
+  const dvTxt = dv => `${sg(dv.k, kc)} kcal${Math.abs(dv.p) >= 1 ? `, ${sg(dv.p, gr)} g de proteína` : ''}`;
+  const ak = after.k - ref.k, aTxt = Math.abs(ak) < 60 ? 'no plano' : `~${kc(Math.abs(ak))} kcal ${ak < 0 ? 'abaixo' : 'acima'} do plano`;
+  let body = '';
+  if (picks.length) {
+    body = `<p class="lbl">${dk > 0 ? 'Para equilibrar' : 'Para repor'}</p><ul class="sug">${picks.map((pk, i) => `<li><span>${esc(pk.label)}<small>${dvTxt(pk.dv)}</small></span><button type="button" class="btn sm" data-act="adv" data-v="${i}">Aplicar</button></li>`).join('')}</ul>
+${picks.length > 1 ? `<p style="margin-top:10px"><button type="button" class="btn pri sm" data-act="advall">Aplicar as ${picks.length}</button></p>` : ''}${picks.some(pk => pk.q) ? '<p class="after">O que é somado avulso vai para Fora do plano, já contado no dia.</p>' : ''}
+<p class="after">Aplicando ${picks.length > 1 ? 'tudo' : 'isso'}, o dia fica ${aTxt}, com ~${gr(after.p)} g de proteína.${ak >= 200 ? ' O que sobrar entra na média da semana; não compense com jejum.' : ''}</p>`;
+  } else if (past) body = `<p class="after">Dia encerrado: a diferença entra na média da semana.</p>`;
+  else body = `<p class="after">${dk > 0 ? 'Sem refeições pela frente para ajustar: o excedente entra na média da semana. Não compense com jejum.' : A.pend ? 'As refeições que faltam não comportam a reposição sem fugir do plano: o que faltar entra na média da semana.' : 'As refeições de hoje já passaram: o que faltou entra na média da semana.'}</p>`;
+  const card = `<section class="adv${dk > 0 ? ' up' : ''}" id="advice" aria-label="Balanço do dia"><h3>${ic('scale')}Balanço do dia</h3><p class="lead">${lead}</p>
+<div class="dg">${cell('Energia', dk, kc, 'kcal')}${cell('Proteína', dp, gr, 'g')}${cell('Gordura', cur.g - ref.g, gr, 'g')}${cell('Carboidrato', cur.c - ref.c, gr, 'g')}</div>${body}</section>`;
+  const line = `<button type="button" class="b-dev" data-act="toadvice">${ic('scale')}<span>${kpart ? kpart.replace('~', '') + ' do plano' : ppart.replace('~', '')}</span><b>Ver ajustes</b></button>`;
+  return {card, line};
+}
+
 function renderHoje() {
-  const k = UI.day, T = dayT(k), P = T.P, d = parse(k), isT = k === today(), fl = freeLabel(P), st = P.st;
+  const k = UI.day, T = dayT(k), AD = adviceBlock(T), P = T.P, d = parse(k), isT = k === today(), fl = freeLabel(P), st = P.st;
   const lastW = fieldList('w').filter(x => x.k <= k).pop();
   const all = T.rows.every(r => r.s.d);
   $('#v-hoje').innerHTML = `<div class="hoje">
@@ -766,9 +905,11 @@ function renderHoje() {
   </div><button type="button" class="ib" data-act="dayedit" aria-label="Ajustar este dia">${ic('pencil')}</button></div>
   ${dialSVG(T, isT)}
   <div class="mac">${macros(T)}</div>
+  ${AD.line}
 </div>
 <div>
-  <div class="notes">${notesHTML(P, T)}</div>
+  ${AD.card}
+  <div class="notes">${notesHTML(P, T, !!AD.card)}</div>
   <ol class="tl" id="meals">${T.rows.map(r => mealHTML(P, r)).join('')}</ol>
   ${all ? '' : `<div class="dayact"><button type="button" class="btn" data-act="alldone">${ic('check')}Marcar o dia como feito</button></div>`}
   <section class="sec"><div class="sec-h"><h3>Fora do plano</h3><button type="button" class="btn" data-act="addx">${ic('plus')}Adicionar</button></div>
@@ -884,7 +1025,8 @@ function renderGuia() {
   const cafe = OPT.crep.v(F), shake = OPT.shake.v(F), nw = fv(F.nwhey), base = add(cafe, shake);
   const tr = (n, v, cl) => `<tr${cl ? ` class="${cl}"` : ''}><td>${n}</td><td>${kc(v.k)}</td><td>${gr(v.p)}</td><td>${gr(v.g)}</td><td>${gr(v.c)}</td></tr>`;
   const head = first => `<tr><th>${first}</th><th>kcal</th><th>P</th><th>G</th><th>C</th></tr>`;
-  const alm = add(PROT.coxa.v, ARROZ(250), FEIJAO(200), SALADA, FRUTA), lan = add(shake, FRUTA), sob = add(PROT.coxa.v, ARROZ(200), FEIJAO(100)), atu = add(fv(F.atum), mul(fv(F.pao), 3), fv(F.req));
+  const S0 = (o, x) => ({o, pr: 'coxa', b: 3, a: 'azul', s: 'media', x: x || [], d: false});
+  const alm = valOf(S0('casa', ['fruta', 'farinha']), F), lan = valOf(S0('shake', ['fruta', 'aveia']), F), sob = valOf(S0('sobras'), F), atu = valOf(S0('atum'), F);
   const tot1 = add(cafe, alm, lan, sob), tot2 = add(cafe, alm, lan, atu);
   const tbc = ['whey', 'atum'].filter(id => F[id].tbc && !F[id].ok);
   const enxD = add(cafe, shake, PROT.peito.v, ARROZ(100), FEIJAO(100), SALADA, fv(F.atum), mul(fv(F.pao), 2), fv(F.req));
@@ -902,19 +1044,19 @@ function renderGuia() {
     ['Base fixa: café e shake', `<p>Café e shake fixos garantem ~${kc(base.k)} kcal e ~${gr(base.p)} g de proteína por dia.</p>
 <table class="gtb num">${head('Refeição')}${tr('Café: crepioca e shake', cafe)}${tr('Lanche: shake', shake)}${tr('Lanche: Natural Whey', nw)}${tr('Café + shake', base, 'tot')}</table>
 <p class="cap">P, G e C em gramas de proteína, gordura e carboidrato.${tbc.length ? ` Valores de ${tbc.map(id => id === 'whey' ? 'whey' : 'atum').join(' e ')} ainda provisórios: corrija pelo rótulo em Ajustes.` : ''}</p>
-<ul><li>Crepioca: 3 ovos, 10–15 g de goma e 1 colher de sopa cheia de requeijão light.</li><li>Shake: 200 ml de leite integral, de qualquer marca, com 1 medida (31 g) de whey Vitafor: ${kc(shake.k)} kcal e ${gr(shake.p)} g de proteína.</li><li>Ovos mexidos ou fritos com óleo: contar +5–10 g de gordura no café.</li><li>No HNSA: shake por volta das 10 h e Natural Whey à tarde, se bater fome.</li><li>Lanche portátil: whey no shaker e leite UHT de 200 ml, que não precisa de geladeira. Natural Whey só em casa.</li></ul>`],
-    ['Almoço e jantar em casa', `<p>Cada um leva uma porção de ~45 g de proteína, com arroz e feijão em quantidade generosa.</p>
+<ul><li>Crepioca: 3 ovos, 10–15 g de goma e 1 colher de sopa cheia de requeijão light.</li><li>Shake: 200 ml de leite integral, de qualquer marca, com 1 medida (31 g) de whey Vitafor: ${kc(shake.k)} kcal e ${gr(shake.p)} g de proteína.</li><li>Ovos mexidos ou fritos com óleo: contar +5–10 g de gordura no café.</li><li>Sem tempo para a crepioca de manhã: só o shake no café e a crepioca no lanche, junto com o shake da tarde. No app: <b>Só o shake</b> no café e <b>Crepioca e shake</b> no lanche.</li><li>No HNSA: shake por volta das 10 h e Natural Whey à tarde, se bater fome.</li><li>Lanche portátil: whey no shaker e leite UHT de 200 ml, que não precisa de geladeira. Natural Whey só em casa.</li></ul>`],
+    ['Almoço e jantar em casa', `<p>Cada um leva uma porção de ~45 g de proteína, com até 150 g de arroz e 100 g de feijão. A energia que sai do prato volta em complementos de pouco volume: 2 colheres de sopa de farinha de mandioca no almoço e 30 g de aveia batida no shake da tarde.</p>
 <table class="gtb num"><tr><th>Proteína, peso cozido</th><th>Porção</th><th>kcal</th><th>G</th></tr>${Object.keys(PROT).filter(id => !PROT[id].festa).map(id => `<tr><td>${PROT[id].n}</td><td>${PROT[id].q}</td><td>${kc(PROT[id].v.k)}</td><td>${gr(PROT[id].v.g)}</td></tr>`).join('')}<tr><td>Atum ao natural, lata azul (${gr(F.atum.p)} g de proteína)</td><td>1 lata</td><td>${kc(F.atum.k)}</td><td>${gr(F.atum.g)}</td></tr><tr><td>Atum com óleo, lata verde (${gr(F.atum2.p)} g de proteína)</td><td>1 lata</td><td>${kc(F.atum2.k)}</td><td>${nf1.format(F.atum2.g)}</td></tr></table>
 <p><b>Dia-modelo de rotina</b>, com os valores atuais:</p>
-<table class="gtb num">${head('Refeição')}${tr('Café: crepioca e shake', cafe)}${tr('Almoço: coxa, 250 g de arroz, 200 g de feijão, salada e fruta', alm)}${tr('Lanche: shake e fruta', lan)}${tr('Jantar: sobras com coxa', sob)}${tr('Total', tot1, 'tot')}${tr('Com jantar de atum, lata azul e 3 fatias', tot2)}</table>
-<ul><li>Evitar o dia enxuto (frango com pouco arroz e feijão e sanduíche de 2 fatias): ele fecha em só ~${kc(enxD.k)} kcal.</li><li>Com o jantar de atum, o dia fecha em ~${kc(tot2.k)} kcal: para ficar na faixa de rotina, some 1 fruta ou 25 g de amendoim, ou prefira as sobras.</li><li>Gordura acima do piso: leite integral, coxa, sobrecoxa e lombo liberados, fio de azeite na salada.</li><li>Dias de mais fome: 25 g de amendoim (~150 kcal, ~13 g de gordura).</li><li>Fibra até 38 g: concha extra de feijão, legumes no almoço, pão integral.</li><li>Dia em que quiser mais carboidrato: trocar o shake da tarde pelo Natural Whey.</li></ul>`],
+<table class="gtb num">${head('Refeição')}${tr('Café: crepioca e shake', cafe)}${tr('Almoço: coxa, 150 g de arroz, 100 g de feijão, salada, farinha e fruta', alm)}${tr('Lanche: shake com aveia, e fruta', lan)}${tr('Jantar: sobras com coxa, 150 g de arroz e 100 g de feijão', sob)}${tr('Total', tot1, 'tot')}${tr('Com jantar de atum, lata azul e 3 fatias', tot2)}</table>
+<ul><li>Evitar o dia enxuto (frango com pouco arroz e feijão e sanduíche de 2 fatias): ele fecha em só ~${kc(enxD.k)} kcal.</li><li>Com o jantar de atum, o dia fecha em ~${kc(tot2.k)} kcal: para ficar na faixa de rotina, some 1 fruta ou 25 g de amendoim, ou prefira as sobras.</li><li>Sem a farinha: 1 copo de suco de laranja (~100 kcal) no almoço, 1 fatia de pão a mais no sanduíche ou 25 g de amendoim. O balanço do dia, na aba Hoje, mostra quanto falta.</li><li>Gordura acima do piso: leite integral, coxa, sobrecoxa e lombo liberados, fio de azeite na salada.</li><li>Dias de mais fome: 25 g de amendoim (~150 kcal, ~13 g de gordura).</li><li>Fibra até 38 g: concha extra de feijão, legumes no almoço, pão integral.</li><li>Dia em que quiser mais carboidrato: trocar o shake da tarde pelo Natural Whey.</li></ul>`],
     ['Fora de casa: PF e self-service', `<p>Monte o prato nesta ordem: proteína, depois arroz e feijão, depois salada. Use o peso do prato como referência.</p>
 <table class="gtb"><tr><th>Situação</th><th>Como montar</th><th>Referência</th></tr>
-<tr><td>Self-service por quilo</td><td>~150 g de grelhado, ~200 g de arroz, ~150 g de feijão e salada</td><td>Prato de ~600 g ≈ 720 kcal e ~60 g de proteína</td></tr>
-<tr><td>Com fritura, farofa, molho cremoso ou maionese</td><td>Fritura no máximo 1 colher</td><td>Os mesmos 600 g podem passar de 1.000 kcal</td></tr>
-<tr><td>PF com grelhado</td><td>Grelhado, arroz, feijão e salada</td><td>~800 kcal</td></tr>
-<tr><td>PF com fritas</td><td>Trocar as fritas por salada ou legumes, ou comer metade</td><td>~1.070 kcal com 100 g de fritas</td></tr></table>
-<p><b>Calibrar o olho:</b> até o fim de dezembro, pesar as porções em casa e reparar em como 150 g de proteína e 250 g de arroz ocupam o prato; no restaurante, reproduzir no olho.</p>`],
+<tr><td>Self-service por quilo</td><td>~150 g de grelhado, ~150 g de arroz, ~100 g de feijão e salada</td><td>Prato de ~500 g ≈ 600 kcal e ~56 g de proteína</td></tr>
+<tr><td>Com fritura, farofa, molho cremoso ou maionese</td><td>Fritura no máximo 1 colher</td><td>Somam fácil 300 kcal ao prato</td></tr>
+<tr><td>PF com grelhado</td><td>Grelhado, arroz, feijão e salada</td><td>~600 kcal comendo até 150 g de arroz e 100 g de feijão</td></tr>
+<tr><td>PF com fritas</td><td>Trocar as fritas por salada ou legumes, ou comer metade</td><td>~870 kcal com 100 g de fritas</td></tr></table>
+<p><b>Calibrar o olho:</b> até o fim de dezembro, pesar as porções em casa e reparar em como 150 g de proteína, 150 g de arroz e 100 g de feijão ocupam o prato; no restaurante, reproduzir no olho.</p>`],
     ['Fim de semana', `<p>O alvo é o cenário A: jantares livres de ~1.400 kcal na sexta e no sábado, com o domingo planejado.</p>
 <ul><li>Domingo à noite é planejado por padrão; um sanduíche resolve.</li><li>No dia do jantar livre, café, lanche e almoço seguem o plano (~150 g de proteína antes do jantar).</li><li>Jantar livre: escolha livre, do tamanho de uma refeição (~1.400 kcal). Rodízio não é o padrão.</li></ul>
 <table class="gtb"><tr><th>Cenário</th><th>Média</th><th>Perda</th></tr>
@@ -1006,9 +1148,59 @@ ${P.ov || P.st.fr != null ? `<p style="margin-top:12px"><button type="button" cl
 }
 function openQuick() {
   const F = foods();
+  UI.aiImg = null;
   openSheet('quick', `${sheetHead('Fora do plano')}
 <div class="qg">${QUICK.map(q => `<button type="button" class="qi" data-act="q" data-v="${q[0]}"><b>${q[1]}</b><span>${kc(q[2](F).k)} kcal</span></button>`).join('')}</div>
-<form id="qform"><p class="lbl">Outra coisa</p><div class="qrow"><label>Nome<input id="q-n" maxlength="40" autocomplete="off"></label><label>kcal<input id="q-k" inputmode="numeric" autocomplete="off"></label><label>Proteína (g)<input id="q-p" inputmode="numeric" autocomplete="off"></label></div><button type="submit" class="btn pri">${ic('plus')}Adicionar</button></form>`, 'Fora do plano');
+<form id="qform"><h3 style="margin-top:16px">Outra coisa</h3>
+<label class="qn">O que foi<input id="q-n" maxlength="80" autocomplete="off" placeholder="Ex.: 2 coxinhas médias de frango"></label>
+${AI.fn ? `<div class="ai-row"><button type="button" class="btn" data-act="ai">Estimar com IA</button>${AI.img ? `<label class="btn" for="q-img">${ic('camera')}Foto</label><input type="file" id="q-img" accept="image/*" hidden>` : ''}${AI.web ? chip('aiweb', 1, 'Buscar na web', UI.aiWeb, true) : ''}</div><p class="desc" id="q-ai" aria-live="polite">${AI.img ? 'Descreva o que comeu ou anexe uma foto do prato ou do rótulo; a IA preenche os campos abaixo.' : 'Descreva o que comeu; a IA preenche os campos abaixo.'}</p><div class="qsrc" id="q-src"></div>` : ''}
+<div class="qrow4"><label>kcal<input id="q-k" inputmode="numeric" autocomplete="off"></label><label>Proteína (g)<input id="q-p" inputmode="decimal" autocomplete="off"></label><label>Carbo (g)<input id="q-c" inputmode="decimal" autocomplete="off"></label><label>Gordura (g)<input id="q-g" inputmode="decimal" autocomplete="off"></label></div>
+<p class="hint">Sem as calorias, o app calcula pelos macros: 4 kcal por grama de proteína e de carboidrato, 9 por grama de gordura.</p>
+<p style="margin-top:12px"><button type="submit" class="btn pri">${ic('plus')}Adicionar</button></p></form>`, 'Fora do plano');
+}
+
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file), sc = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    return await new Promise(r => cv.toBlob(bl => r(bl || file), 'image/jpeg', 0.85));
+  } catch (e) { return file; }
+}
+const fmtIn = x => String(Math.round(x * 10) / 10).replace('.', ',');
+async function aiEstimate(btn) {
+  const out = $('#q-ai'), src = $('#q-src'), desc = $('#q-n').value.trim();
+  if (!AI.fn) return;
+  if (!desc && !UI.aiImg) { out.textContent = 'Descreva o que comeu ou anexe uma foto.'; return; }
+  const web = AI.web && UI.aiWeb && !UI.aiImg;
+  const prompt = `Você estima a composição nutricional de alimentos para o diário alimentar de um adulto no Brasil.
+Item descrito pela pessoa: «${desc || '(sem descrição; use a foto)'}»
+${UI.aiImg ? 'Há uma foto anexada: pode ser o prato, o produto ou o rótulo. Se for rótulo, use os valores do rótulo para a quantidade descrita, ou para a porção do rótulo se nenhuma quantidade foi dita.\n' : ''}Se a quantidade não estiver clara, assuma uma porção típica no Brasil e diga qual.
+Use como referência a Tabela TACO, a TBCA e rótulos de marcas brasileiras.
+Responda somente com JSON, sem nenhum texto fora dele, neste formato:
+{"nome": "nome curto em português", "porcao": "quantidade considerada", "kcal": número, "proteina_g": número, "carboidrato_g": número, "gordura_g": número, "confianca": "alta" | "média" | "baixa", "observacao": "até 140 caracteres"${web ? ', "fontes": [{"titulo": "título da página", "url": "https://..."}]' : ''}}`;
+  btn.disabled = true; out.textContent = 'Estimando…'; src.textContent = '';
+  try {
+    const opts = {};
+    if (UI.aiImg) opts.images = [UI.aiImg];
+    if (web) opts.webSearch = true;
+    const v = await AI.fn.json(prompt, opts) || {};
+    const n = x => { const y = typeof x === 'string' ? parseFloat(x.replace(',', '.')) : x; return typeof y === 'number' && isFinite(y) && y >= 0 && y < 5000 ? y : null; };
+    const k = n(v.kcal), p = n(v.proteina_g), cc = n(v.carboidrato_g), g = n(v.gordura_g);
+    if (k === null && p === null) throw {code: 'format'};
+    if (!$('#q-n').value.trim() && v.nome) $('#q-n').value = String(v.nome).slice(0, 80);
+    if (k !== null) $('#q-k').value = String(Math.round(k));
+    if (p !== null) $('#q-p').value = fmtIn(p);
+    if (cc !== null) $('#q-c').value = fmtIn(cc);
+    if (g !== null) $('#q-g').value = fmtIn(g);
+    out.textContent = [v.porcao ? `Porção considerada: ${String(v.porcao).slice(0, 100)}.` : '', v.confianca ? `Confiança ${String(v.confianca).slice(0, 10)}.` : '', v.observacao ? String(v.observacao).slice(0, 160) : '', 'Confira antes de adicionar.'].filter(Boolean).join(' ');
+    if (Array.isArray(v.fontes)) v.fontes.slice(0, 4).forEach(f => { const u = f && typeof f.url === 'string' ? f.url : ''; if (!/^https:\/\//.test(u)) return; const a = document.createElement('a'); a.href = u; a.textContent = String(f.titulo || u).slice(0, 80); a.target = '_blank'; a.rel = 'noopener'; src.appendChild(a); });
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'not_granted') { AI.fn = null; out.textContent = 'A estimativa por IA não está disponível aqui; preencha os campos à mão.'; const row = document.querySelector('.ai-row'); if (row) row.hidden = true; }
+    else if (code === 'rate_limited') out.textContent = 'Muitas consultas seguidas. Tente de novo em alguns minutos.';
+    else out.textContent = 'Não consegui estimar agora. Preencha os campos à mão.';
+  } finally { btn.disabled = false; }
 }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2400); }
 
@@ -1065,19 +1257,29 @@ document.addEventListener('click', e => {
     case 'fo': { const t = clampK(today()); editDay(t, 'fo', st => { if (st.fo === v) delete st.fo; else st.fo = v; }); break; }
     case 'usetdee': editDoc('settings', 't.tdee', st => { st.t = st.t || {}; st.t.tdee = Number(v); }); toast('Gasto estimado atualizado'); break;
     case 'copy': copyData(); break;
+    case 'adv': case 'advall': { const A = advise(dayT(k)); if (!A) break; const picks = a === 'advall' ? A.picks : A.picks.slice(Number(v), Number(v) + 1); applyPicks(k, picks); toast(picks.length > 1 ? 'Ajustes aplicados' : 'Ajuste aplicado'); break; }
+    case 'toadvice': { const el = $('#advice'); if (el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); break; }
+    case 'ai': aiEstimate(b); break;
+    case 'aiweb': UI.aiWeb = !UI.aiWeb; b.classList.toggle('on', UI.aiWeb); b.setAttribute('aria-pressed', UI.aiWeb); break;
     case 'openset': openSettings(); break;
   }
 });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'qform') return;
   e.preventDefault();
-  const n = $('#q-n').value.trim().slice(0, 40), kk = parseNum($('#q-k').value, true), p = parseNum($('#q-p').value);
-  if (kk === null || !isFinite(kk) || kk <= 0 || kk > 5000) { $('#q-k').setAttribute('aria-invalid', 'true'); toast('Informe as calorias'); return; }
-  addX({n: n || 'Outro', k: Math.round(kk), p: p !== null && isFinite(p) && p >= 0 && p < 400 ? Math.round(p) : 0});
+  const ok = x => x !== null && isFinite(x) && x >= 0 && x < 500;
+  const n = $('#q-n').value.trim().slice(0, 80), p = parseNum($('#q-p').value), cc = parseNum($('#q-c').value), g = parseNum($('#q-g').value);
+  const P0 = ok(p) ? p : 0, C0 = ok(cc) ? cc : 0, G0 = ok(g) ? g : 0;
+  let kk = parseNum($('#q-k').value, true);
+  if (kk === null && (P0 || C0 || G0)) kk = 4 * P0 + 4 * C0 + 9 * G0;
+  if (kk === null || !isFinite(kk) || kk <= 0 || kk > 5000) { $('#q-k').setAttribute('aria-invalid', 'true'); toast('Informe as calorias ou os macros'); return; }
+  const r1 = x => Math.round(x * 10) / 10;
+  addX({n: n || 'Outro', k: Math.round(kk), p: r1(P0), c: r1(C0), g: r1(G0)});
   closeSheet(); toast('Adicionado');
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'q-img') { const f = t.files && t.files[0]; if (f) { shrink(f).then(b => { UI.aiImg = b; const o = $('#q-ai'); if (o) o.textContent = 'Foto anexada. Toque em Estimar com IA.'; }); } return; }
   if (t.id === 'in-w') saveMeasure(UI.day, 'w', t, 30, 250);
   else if (t.id === 'in-cin') saveMeasure(UI.day, 'cin', t, 40, 200);
   else if (t.id === 'in-w2') saveMeasure(clampK(today()), 'w', t, 30, 250);
