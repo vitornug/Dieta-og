@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dieta">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a1f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>Dieta até janeiro</title>
+<meta name="claude:search" content="Aplicativo de dieta para recomposição corporal com o plano de refeições de cada dia até 31 de janeiro, ajustado ao tipo de plantão. Mostra um relógio de 24 horas com o turno e as refeições, marca o que foi comido e soma calorias e proteína. Registra peso e cintura, mostra a média da semana e a tendência do peso, e traz um guia com as regras do plano. Parecido com um diário alimentar ou um contador de macros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Branco e tinta; teal = proteína e "feito"; framboesa = refeição livre; o fundo do dia muda com o tipo de plantão. Bitter em títulos e números, Fira Sans no resto. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121a1f);--ink:light-dark(#17232d,#e6edf2);--muted:light-dark(#5b6975,#9aa8b4);--line:light-dark(#e1e6ea,#29353e);--soft:light-dark(#f2f5f7,#1a242b);--card:light-dark(#fff,#172128);--prot:light-dark(#0f766e,#3bb3a2);--prot-soft:light-dark(#e1f2ef,#16403b);--fat:light-dark(#b07c08,#e2b443);--carb:light-dark(#2f63a6,#7ea6e6);--free:light-dark(#bb2f5a,#f0729a);--free-soft:light-dark(#fbe6ee,#3d1c29);--warn:light-dark(#a8530a,#f0a35e);--serif:'Bitter',Georgia,serif;--sans:'Fira Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+button,input,textarea{font:inherit;color:inherit}button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tabs,.strip{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+h1,h2,h3,p,ul,ol{margin:0}a{color:var(--prot)}
+:focus-visible{outline:2px solid var(--prot);outline-offset:2px}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none;vertical-align:middle}
+.tc-rot{--tc:light-dark(#2f6fb7,#78aef0);--band-bg:light-dark(#d9e8fb,#15283f);--band-fg:light-dark(#10233a,#e4efff);--band-arc:light-dark(#2f6fb7,#78aef0);--band-mute:light-dark(#3d5571,#a7bfdc)}
+.tc-casa{--tc:light-dark(#4f9a6d,#79c494);--band-bg:light-dark(#dbeee1,#14291d);--band-fg:light-dark(#11261a,#e3f3e8);--band-arc:light-dark(#4f9a6d,#79c494);--band-mute:light-dark(#3e5f4b,#a3c7b0)}
+.tc-dia{--tc:light-dark(#e0952a,#f0b04f);--band-bg:light-dark(#fbe4bf,#3a2a12);--band-fg:light-dark(#2b1d07,#fbebd2);--band-arc:light-dark(#d4861b,#f0b04f);--band-mute:light-dark(#6a4e22,#d2b68c)}
+.tc-noite{--tc:light-dark(#3a47ad,#8d99ff);--band-bg:light-dark(#262f7c,#1b2160);--band-fg:#eef0ff;--band-arc:light-dark(#a9b3ff,#8d99ff);--band-mute:light-dark(#c3c9f4,#aeb5ee);--band-done:#5fd4c4;--band-done-fg:#0b2b28;--band-free:#ff8fb1}
+.tc-pos{--tc:light-dark(#a99be0,#8f82c9);--band-bg:light-dark(#e8e3f7,#241f3c);--band-fg:light-dark(#1e1838,#ece8ff);--band-arc:light-dark(#7d6fcf,#a497e6);--band-mute:light-dark(#554d77,#b2a9da)}
+.tc-inter{--tc:light-dark(#7657c4,#ae93f2);--band-bg:light-dark(#e3d9f6,#281e44);--band-fg:light-dark(#1f1438,#eee6ff);--band-arc:light-dark(#6a4cc0,#ae93f2);--band-mute:light-dark(#574780,#b9a9de)}
+.tc-festa{--tc:light-dark(#bb2f5a,#f0729a);--band-bg:light-dark(#f8dde6,#3a1825);--band-fg:light-dark(#3a0f1e,#ffe6ee);--band-arc:light-dark(#bb2f5a,#f0729a);--band-mute:light-dark(#76374d,#d9a3b6)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+claude-header{display:flex;align-items:center;gap:6px;max-width:1080px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 6px 16px;--claude-height:40px;--claude-radius:12px;--claude-font-family:'Fira Sans',system-ui,sans-serif;--claude-background:var(--soft);--claude-color:var(--ink)}
+.brand{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.brand b{font:700 21px/1.15 var(--serif)}
+.brand span{font-size:13px;color:var(--muted)}
+.sync{font-size:13px;color:var(--warn);text-align:right;max-width:150px;line-height:1.25}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:inherit;flex:none}
+.ib:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+</style>
+<claude-header>
+  <div class="brand"><b>Recomposição</b><span>Plano até 31 de janeiro</span></div>
+  <span class="sync" id="sync" hidden></span>
+  <button class="ib" id="btn-set" type="button" aria-label="Ajustes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</claude-header>
+
+<style>
+.strip{position:relative;display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 16px 12px;scrollbar-width:none;max-width:1080px;margin:0 auto}
+.strip::-webkit-scrollbar{display:none}
+.mo{flex:none;align-self:center;font-size:13px;font-weight:600;color:var(--muted);padding:0 6px 0 2px}
+.dc{flex:none;width:46px;height:66px;border-radius:14px;border:1px solid transparent;background:transparent;display:grid;justify-items:center;align-content:center;gap:3px;position:relative;cursor:pointer;scroll-snap-align:center;padding:0}
+.dc .w{font-size:12px;color:var(--muted);line-height:1}
+.dc .n{font:600 19px/1 var(--serif)}
+.dc .bar{width:22px;height:4px;border-radius:2px;background:var(--tc)}
+.dc .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--free)}
+.dc.td{border-color:var(--ink)}
+.dc.sel{background:var(--ink);color:var(--bg)}.dc.sel .w{color:inherit;opacity:.8}
+</style>
+<nav class="strip" id="strip" aria-label="Dias do plano"></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+main{max-width:1080px;margin:0 auto}
+.band{background:var(--band-bg);color:var(--band-fg);padding:16px 16px 18px}
+.b-top{display:flex;gap:8px;align-items:flex-start}.b-top>div{flex:1}
+.b-date{font-size:15px;color:var(--band-mute);display:flex;align-items:center;gap:8px}
+.b-today{font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--band-fg);color:var(--band-bg)}
+.b-title{font:600 31px/1.08 var(--serif);margin:4px 0 3px;letter-spacing:-.01em}
+.b-sub{font-size:15px;color:var(--band-mute)}
+.b-free{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;padding:4px 12px 4px 10px;border-radius:99px;background:var(--band-free,var(--free));color:#fff}
+.tc-noite .b-free{color:#2a0714}
+.b-free .ic{width:16px;height:16px}
+.dial{display:block;width:100%;max-width:310px;margin:6px auto 0;overflow:visible}
+.d-track{fill:none;stroke:color-mix(in srgb,var(--band-fg) 12%,transparent);stroke-width:10}
+.d-tick{stroke:color-mix(in srgb,var(--band-fg) 32%,transparent);stroke-width:1.5;stroke-linecap:round}
+.d-tick.big{stroke:color-mix(in srgb,var(--band-fg) 60%,transparent);stroke-width:2}
+.d-hr{font:500 12px var(--sans);fill:var(--band-mute)}
+.d-shift{fill:none;stroke:var(--band-arc);stroke-width:10}
+.d-shift.tail{opacity:.45}
+.d-sleep{fill:none;stroke:var(--band-mute);stroke-width:2.5;stroke-dasharray:1 6;stroke-linecap:round}
+.d-sl{font:500 11px var(--sans);fill:var(--band-mute)}
+.d-now{stroke:var(--band-fg);stroke-width:3;stroke-linecap:round}
+.d-m circle{fill:var(--band-bg);stroke:var(--band-fg);stroke-width:1.75}
+.d-m text{font:600 12px var(--sans);fill:var(--band-fg);text-anchor:middle;dominant-baseline:central}
+.d-m.done circle{fill:var(--band-done,var(--prot));stroke:var(--band-done,var(--prot))}.d-m.done text{fill:var(--band-done-fg,#fff)}
+.d-m.free circle{stroke:var(--band-free,var(--free));stroke-width:2.75}.d-m.free.done circle{fill:var(--band-free,var(--free))}
+.d-m.skip circle{stroke-dasharray:3 3}
+.d-big{font:600 46px var(--serif);fill:var(--band-fg);text-anchor:middle}
+.d-of{font:400 14px var(--sans);fill:var(--band-mute);text-anchor:middle}
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.mac div{font-size:13px;color:var(--band-mute);line-height:1.35}
+.mac b{display:block;font:600 18px/1.25 var(--sans);color:var(--band-fg);font-variant-numeric:tabular-nums}
+.mac i{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--band-fg) 14%,transparent);margin-top:6px;overflow:hidden}
+.mac i::after{content:'';display:block;height:100%;width:var(--w);background:var(--mc);border-radius:2px}
+.mac .low{color:var(--band-fg);font-weight:600}
+.notes{padding:14px 16px 2px;display:grid;gap:8px}
+.note{display:flex;gap:10px;font-size:15px;line-height:1.45;align-items:flex-start}
+.note .ic{color:var(--muted);margin-top:1px}
+.note.free .ic{color:var(--free)}.note.warn .ic{color:var(--warn)}
+.lnk{border:0;background:none;padding:0;color:var(--prot);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.tl{list-style:none;padding:6px 16px 0;position:relative}
+.tl::before{content:'';position:absolute;left:83px;top:34px;bottom:34px;width:2px;background:var(--line)}
+.ml{display:grid;grid-template-columns:46px 30px minmax(0,1fr) 46px;grid-template-areas:"t n m c" ". . p p";column-gap:8px;align-items:start;padding:8px 0;position:relative}
+.ml-t{grid-area:t;font:500 14px/44px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.ml-n{grid-area:n;width:30px;height:30px;margin-top:7px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font:600 13px var(--sans);position:relative;z-index:1}
+.ml.done .ml-n{background:var(--prot);border-color:var(--prot);color:#fff}
+.ml.free .ml-n{border-color:var(--free)}.ml.free.done .ml-n{background:var(--free);border-color:var(--free)}
+.ml.skip .ml-n{border-style:dashed;color:var(--muted)}
+.ml-main{grid-area:m;text-align:left;background:none;border:0;padding:4px 0 2px;cursor:pointer;display:grid;gap:1px;border-radius:8px}
+.ml-name{font:600 17px/1.3 var(--sans);display:flex;align-items:center;gap:6px}
+.ml-name .ic{width:16px;height:16px;color:var(--muted);transition:transform .15s}
+.ml.open .ml-name .ic{transform:rotate(180deg)}
+.ml-what{font-size:15px;color:var(--muted);line-height:1.4}
+.ml-num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.ml-num b{color:var(--ink);font-weight:600}
+.ml.skip .ml-name,.ml.skip .ml-what{color:var(--muted)}
+.ml-chk{grid-area:c;width:46px;height:46px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:color-mix(in srgb,var(--ink) 30%,transparent);padding:0}
+.ml-chk:hover{border-color:var(--muted);color:var(--muted)}
+.ml.done .ml-chk{background:var(--prot);border-color:var(--prot);color:#fff}
+.ml.free.done .ml-chk{background:var(--free);border-color:var(--free)}
+.ml-p{grid-area:p;padding:4px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;text-align:left;line-height:1.25}
+.chip small{display:block;font-size:12px;color:var(--muted)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.chip.on small{color:inherit;opacity:.8}
+.chip.tog.on{background:var(--prot-soft);border-color:var(--prot);color:var(--ink)}
+.lbl{font-size:13px;color:var(--muted);margin-top:8px}
+.desc{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.tip{display:flex;gap:8px;font-size:14px;margin-top:8px;line-height:1.45}.tip .ic{width:16px;height:16px;color:var(--prot);margin-top:2px}
+.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn .ic{width:18px;height:18px}
+.dayact{padding:10px 16px 0 108px}
+.sec{padding:22px 16px 0}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec h3{font:600 19px/1.3 var(--serif)}
+.xl{list-style:none;padding:0;margin-top:8px}
+.xl li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:2px 0}
+.xl li span:first-child{flex:1}
+.xl .xn{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.fld label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-bottom:4px}.fld label .ic{width:16px;height:16px}
+.inp{display:flex;align-items:center;gap:8px}.inp span{color:var(--muted);font-size:14px}
+input{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);width:100%;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:var(--warn)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+@media (min-width:820px){
+  .hoje{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px;padding:0 16px;align-items:start}
+  .band{border-radius:22px;position:sticky;top:12px}
+  .notes,.tl,.sec{padding-left:0;padding-right:0}
+  .tl::before{left:67px}
+  .dayact{padding-left:92px;padding-right:0}
+}
+</style>
+<main>
+  <section class="view" id="v-hoje" aria-label="Hoje"></section>
+  <section class="view" id="v-semana" aria-label="Semana"></section>
+  <section class="view" id="v-progresso" aria-label="Progresso"></section>
+  <section class="view" id="v-guia" aria-label="Guia"></section>
+</main>
+
+<style>
+.wk-nav{display:flex;align-items:center;gap:4px;padding:2px 8px 0}
+.wk-nav h2{flex:1;text-align:center;font:600 17px/1.3 var(--sans)}
+.ib[disabled]{opacity:.3;cursor:default}
+.hero{padding:10px 16px 0}
+.hero .big{font:600 54px/1.02 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hero .unit{font-size:16px;color:var(--muted);margin-top:4px}
+.zrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.zchip{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--soft)}
+.z-alvo{background:var(--prot);color:#fff}.z-quick{background:var(--prot-soft);color:var(--ink)}.z-ok{background:var(--prot-soft);color:var(--ink)}.z-lento{background:light-dark(#fbe9cf,#3d2c12)}.z-manut{background:var(--soft)}.z-fast{background:var(--free-soft);color:var(--ink)}
+.zrate{font-size:15px;color:var(--muted)}
+.zscale{margin:16px 16px 0}
+.zbar{position:relative;display:flex;height:10px;border-radius:5px;overflow:visible}
+.zbar i{display:block;height:100%}
+.zbar i:first-child{border-radius:5px 0 0 5px}.zbar i:last-of-type{border-radius:0 5px 5px 0}
+.zbar .zm{position:absolute;top:-6px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px var(--bg)}
+.zends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.wch{margin:26px 16px 0;position:relative}
+.plot{position:relative;height:190px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;border-bottom:1px solid var(--line);margin-right:56px}
+.col{height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.bar{width:100%;max-width:46px;display:flex;flex-direction:column;border-radius:7px 7px 2px 2px;overflow:hidden;position:relative}
+.bar i{display:block}
+.bar .bp{background:var(--ink);flex:1}.bar .bf{background:var(--free)}
+.bar.pl .bp{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 22%,transparent) 0 5px,color-mix(in srgb,var(--ink) 8%,transparent) 5px 10px)}
+.bar.pl .bf{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--free) 55%,transparent) 0 5px,color-mix(in srgb,var(--free) 25%,transparent) 5px 10px)}
+.bv{position:absolute;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-bottom:3px;line-height:1.2}
+.gl{position:absolute;left:0;right:-56px;border-top:2px dashed var(--prot);z-index:2;pointer-events:none}
+.gl.td{border-top:2px dotted var(--muted)}
+.gl span{position:absolute;right:0;top:3px;font-size:12px;line-height:1.2;color:var(--prot);text-align:right}
+.gl span b{display:block;font-weight:600}
+.gl.td span{color:var(--muted);top:auto;bottom:3px}
+.xlab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:6px 56px 0 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.3}
+.xlab b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.xlab .td b{text-decoration:underline;text-underline-offset:3px}
+.stats{list-style:none;padding:0;margin:22px 16px 0}
+.stats li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.stats li>span:first-child{flex:1}
+.sq{display:flex;gap:4px}.sq i{width:14px;height:14px;border-radius:4px;background:var(--line)}.sq i.on{background:var(--prot)}.sq i.out{background:transparent;border:1px dashed var(--line)}
+.fpill{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--free-soft);color:var(--ink)}
+.para{margin:16px 16px 0;font-size:15px;line-height:1.55}
+.para b{font-weight:600}
+@media (min-width:820px){.wk{max-width:760px;margin:0 auto}}
+</style>
+
+<style>
+.prog{padding-bottom:8px}
+.pch{margin:16px 16px 0}
+.pch svg{display:block;width:100%;overflow:visible}
+.cw{fill:var(--soft)}.cwl{font:500 11px var(--sans);fill:var(--muted)}
+.gy{stroke:var(--line);stroke-width:1}.ty,.tx{font:400 11px var(--sans);fill:var(--muted)}
+.corr{fill:color-mix(in srgb,var(--prot) 13%,transparent)}.corl{font:600 11px var(--sans);fill:var(--prot)}
+.fe{stroke:var(--free);stroke-width:1.5;opacity:.35}
+.nowl{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3;opacity:.5}
+.pt{fill:var(--muted)}
+.ma{fill:none;stroke:var(--prot);stroke-width:2.75;stroke-linejoin:round;stroke-linecap:round}
+.mal{font:600 12px var(--sans);fill:var(--prot)}
+.empty{font:400 14px var(--sans);fill:var(--muted)}
+.dec{margin:18px 16px 0;padding:16px;border-radius:16px;background:var(--soft)}
+.dec h3{font:600 23px/1.2 var(--serif);margin-bottom:4px}
+.dec.manter h3{color:var(--prot)}.dec.mais h3{color:var(--carb)}.dec.menos h3{color:var(--warn)}
+.dec p{font-size:15px;line-height:1.5}
+.dec .basis{font-size:14px;color:var(--muted);margin-top:8px}
+.calib{margin:14px 16px 0;font-size:15px;line-height:1.5}
+.cal{list-style:none;padding:0;margin:10px 0 0}
+.cal li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.cal .ic{color:var(--muted);margin-top:2px;width:18px;height:18px}
+@media (min-width:820px){.prog{max-width:760px;margin:0 auto}}
+</style>
+
+<style>
+.gd{padding:8px 16px 0;max-width:760px;margin:0 auto}
+.gt{font:600 31px/1.1 var(--serif);margin-top:6px}
+.gl2{font-size:15px;color:var(--muted);margin:6px 0 12px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;font:600 18px/1.3 var(--serif);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .ic{color:var(--muted);transition:transform .15s}
+details[open] summary .ic{transform:rotate(180deg)}
+.gb{padding:0 0 18px;font-size:15px;line-height:1.55;display:grid;gap:10px}
+.gb ul{padding-left:20px;display:grid;gap:6px}
+.gb b{font-weight:600}
+.gtb{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+.gtb th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.gtb td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gtb.num td+td,.gtb.num th+th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gtb tr.tot td{font-weight:600}
+.cap{font-size:13px;color:var(--muted)}
+</style>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{display:grid;justify-items:center;gap:2px;padding:6px 0 4px;border:0;background:none;color:var(--muted);font-size:13px;min-height:56px;cursor:pointer;border-radius:12px}
+.tab .ic{width:23px;height:23px}
+.tab[aria-current=page]{color:var(--ink);font-weight:600}.tab[aria-current=page] .ic{color:var(--prot)}
+</style>
+<nav class="tabs" aria-label="Seções"><div>
+  <button class="tab" type="button" data-tab="hoje"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span>Hoje</span></button>
+  <button class="tab" type="button" data-tab="semana"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span>Semana</span></button>
+  <button class="tab" type="button" data-tab="progresso"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg><span>Progresso</span></button>
+  <button class="tab" type="button" data-tab="guia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>Guia</span></button>
+</div></nav>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(10,16,20,.42);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:6px 16px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.18);max-width:620px;margin:0 auto;overscroll-behavior:contain}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-6px;background:var(--bg);padding:10px 0 6px;z-index:1}
+.sh-h h2{font:600 23px/1.2 var(--serif)}
+.sheet section{padding-top:14px}
+.sheet h3{font:600 17px/1.3 var(--sans);margin-bottom:2px}
+.food{padding:12px 0;border-top:1px solid var(--line)}
+.fn{font-size:15px;line-height:1.35}.fn span{color:var(--muted);font-size:14px}
+.tbc{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:light-dark(#fbe9cf,#3d2c12);color:var(--warn)}
+.fv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.fv label,.tg label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
+.fv input{padding:8px;text-align:right}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.qi{min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer;display:grid;gap:1px}
+.qi b{font-weight:500;font-size:15px;line-height:1.25}.qi span{font-size:13px;color:var(--muted)}
+.qi:hover{border-color:var(--muted)}
+.qrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:4px 0 10px}
+.qrow label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
+textarea{width:100%;font-size:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+body.modal{overflow:hidden}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Painel" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const ICONS = {"settings": "\u003cpath d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\">\u003c/path>\u003ccircle cx=\"12\" cy=\"12\" r=\"3\">\u003c/circle>", "chevronleft": "\u003cpath d=\"m15 18-6-6 6-6\">\u003c/path>", "chevronright": "\u003cpath d=\"m9 18 6-6-6-6\">\u003c/path>", "chevrondown": "\u003cpath d=\"m6 9 6 6 6-6\">\u003c/path>", "check": "\u003cpath d=\"M20 6 9 17l-5-5\">\u003c/path>", "plus": "\u003cpath d=\"M5 12h14\">\u003c/path>\u003cpath d=\"M12 5v14\">\u003c/path>", "x": "\u003cpath d=\"M18 6 6 18\">\u003c/path>\u003cpath d=\"m6 6 12 12\">\u003c/path>", "minus": "\u003cpath d=\"M5 12h14\">\u003c/path>", "calendarcheck": "\u003cpath d=\"M8 2v4\">\u003c/path>\u003cpath d=\"M16 2v4\">\u003c/path>\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\">\u003c/rect>\u003cpath d=\"M3 10h18\">\u003c/path>\u003cpath d=\"m9 16 2 2 4-4\">\u003c/path>", "calendardays": "\u003cpath d=\"M8 2v4\">\u003c/path>\u003cpath d=\"M16 2v4\">\u003c/path>\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\">\u003c/rect>\u003cpath d=\"M3 10h18\">\u003c/path>\u003cpath d=\"M8 14h.01\">\u003c/path>\u003cpath d=\"M12 14h.01\">\u003c/path>\u003cpath d=\"M16 14h.01\">\u003c/path>\u003cpath d=\"M8 18h.01\">\u003c/path>\u003cpath d=\"M12 18h.01\">\u003c/path>\u003cpath d=\"M16 18h.01\">\u003c/path>", "chartline": "\u003cpath d=\"M3 3v16a2 2 0 0 0 2 2h16\">\u003c/path>\u003cpath d=\"m19 9-5 5-4-4-3 3\">\u003c/path>", "bookopen": "\u003cpath d=\"M12 7v14\">\u003c/path>\u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\">\u003c/path>", "utensilscrossed": "\u003cpath d=\"m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8\">\u003c/path>\u003cpath d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7\">\u003c/path>\u003cpath d=\"m2.1 21.8 6.4-6.3\">\u003c/path>\u003cpath d=\"m19 5-7 7\">\u003c/path>", "moon": "\u003cpath d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\">\u003c/path>", "sunrise": "\u003cpath d=\"M12 2v8\">\u003c/path>\u003cpath d=\"m4.93 10.93 1.41 1.41\">\u003c/path>\u003cpath d=\"M2 18h2\">\u003c/path>\u003cpath d=\"M20 18h2\">\u003c/path>\u003cpath d=\"m19.07 10.93-1.41 1.41\">\u003c/path>\u003cpath d=\"M22 22H2\">\u003c/path>\u003cpath d=\"m8 6 4-4 4 4\">\u003c/path>\u003cpath d=\"M16 18a4 4 0 0 0-8 0\">\u003c/path>", "bed": "\u003cpath d=\"M2 4v16\">\u003c/path>\u003cpath d=\"M2 8h18a2 2 0 0 1 2 2v10\">\u003c/path>\u003cpath d=\"M2 17h20\">\u003c/path>\u003cpath d=\"M6 8v9\">\u003c/path>", "scale": "\u003cpath d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\">\u003c/path>\u003cpath d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\">\u003c/path>\u003cpath d=\"M7 21h10\">\u003c/path>\u003cpath d=\"M12 3v18\">\u003c/path>\u003cpath d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\">\u003c/path>", "ruler": "\u003cpath d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\">\u003c/path>\u003cpath d=\"m14.5 12.5 2-2\">\u003c/path>\u003cpath d=\"m11.5 9.5 2-2\">\u003c/path>\u003cpath d=\"m8.5 6.5 2-2\">\u003c/path>\u003cpath d=\"m17.5 15.5 2-2\">\u003c/path>", "dumbbell": "\u003cpath d=\"M14.4 14.4 9.6 9.6\">\u003c/path>\u003cpath d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\">\u003c/path>\u003cpath d=\"m21.5 21.5-1.4-1.4\">\u003c/path>\u003cpath d=\"M3.9 3.9 2.5 2.5\">\u003c/path>\u003cpath d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\">\u003c/path>", "info": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpath d=\"M12 16v-4\">\u003c/path>\u003cpath d=\"M12 8h.01\">\u003c/path>", "trianglealert": "\u003cpath d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\">\u003c/path>\u003cpath d=\"M12 9v4\">\u003c/path>\u003cpath d=\"M12 17h.01\">\u003c/path>", "copy": "\u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\">\u003c/rect>\u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\">\u003c/path>", "pencil": "\u003cpath d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\">\u003c/path>\u003cpath d=\"m15 5 4 4\">\u003c/path>", "house": "\u003cpath d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\">\u003c/path>\u003cpath d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\">\u003c/path>", "backpack": "\u003cpath d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\">\u003c/path>\u003cpath d=\"M8 10h8\">\u003c/path>\u003cpath d=\"M8 18h8\">\u003c/path>\u003cpath d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\">\u003c/path>\u003cpath d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\">\u003c/path>", "clock": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpolyline points=\"12 6 12 12 16 14\">\u003c/polyline>", "partypopper": "\u003cpath d=\"M5.8 11.3 2 22l10.7-3.79\">\u003c/path>\u003cpath d=\"M4 3h.01\">\u003c/path>\u003cpath d=\"M22 8h.01\">\u003c/path>\u003cpath d=\"M15 2h.01\">\u003c/path>\u003cpath d=\"M22 20h.01\">\u003c/path>\u003cpath d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\">\u003c/path>\u003cpath d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\">\u003c/path>\u003cpath d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\">\u003c/path>\u003cpath d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\">\u003c/path>", "trendingdown": "\u003cpolyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\">\u003c/polyline>\u003cpolyline points=\"16 17 22 17 22 11\">\u003c/polyline>", "circlecheck": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\">\u003c/circle>\u003cpath d=\"m9 12 2 2 4-4\">\u003c/path>"};
+const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
+const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const kc = x => nf0.format(Math.round(x / 10) * 10);
+const gr = x => nf0.format(Math.round(x));
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addD = (k, n) => { const d = parse(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const START = '2026-12-17', END = '2027-01-31';
+const idx = k => Math.round((parse(k) - parse(START)) / 864e5);
+const DAYS = []; for (let k = START; k <= END; k = addD(k, 1)) DAYS.push(k);
+const WD = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const WDL = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const ML = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const today = () => keyOf(new Date());
+const clampK = k => k < START ? START : k > END ? END : k;
+const dm = k => { const d = parse(k); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
+const num = (x, d) => typeof x === 'number' && isFinite(x) ? x : d;
+const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'); let a = o; for (let i = 0; i < ks.length - 1; i++) { if (typeof a[ks[i]] !== 'object' || a[ks[i]] === null) a[ks[i]] = {}; a = a[ks[i]]; } const last = ks[ks.length - 1]; if (v === undefined) delete a[last]; else a[last] = clone(v); };
+
+/* ---------- valores nutricionais ---------- */
+const V = (k = 0, p = 0, g = 0, c = 0) => ({k, p, g, c});
+const add = (...xs) => xs.reduce((a, b) => V(a.k + b.k, a.p + b.p, a.g + b.g, a.c + b.c), V());
+const mul = (x, f) => V(x.k * f, x.p * f, x.g * f, x.c * f);
+const fv = f => V(f.k, f.p, f.g, f.c);
+const per100 = (k, p, g, c) => gramas => V(k * gramas / 100, p * gramas / 100, g * gramas / 100, c * gramas / 100);
+const ARROZ = per100(128, 2.5, 0.2, 28.1), FEIJAO = per100(76, 4.8, 0.5, 13.6);
+const SALADA = V(91, 1, 8.2, 3.5), FRUTA = V(90, 1, 0.3, 23), AMEND = V(152, 5.6, 13.5, 4.7), FRANGO = V(196, 37.8, 3.8, 0);
+
+const FOODS = {
+  ovos: {n: 'Ovos', q: '3 unidades', k: 219, p: 20, g: 14.3, c: 0.9},
+  goma: {n: 'Goma de tapioca', q: '12,5 g (entre 10 e 15 g)', k: 30, p: 0, g: 0, c: 7.4},
+  req: {n: 'Requeijão light', q: '1 colher de sopa cheia (~30 g)', k: 32, p: 3.3, g: 2.1, c: 0},
+  leite: {n: 'Leite integral', q: '200 ml, qualquer marca', k: 116, p: 6, g: 6, c: 9},
+  whey: {n: 'Whey Vitafor (blend 3W)', q: '1 medida (31 g)', k: 127, p: 25, g: 2.4, c: 1.4},
+  atum: {n: 'Atum Gomes da Costa ao natural (lata azul)', q: '1 lata (120 g)', k: 162, p: 33, g: 3.2, c: 0},
+  atum2: {n: 'Atum Gomes da Costa com óleo (lata verde)', q: '1 lata (120 g)', k: 185, p: 29, g: 7.5, c: 0},
+  pao: {n: 'Pão de forma Wickbold', q: '1 fatia (~33 g)', k: 83, p: 2.8, g: 1.1, c: 15.3},
+  nwhey: {n: 'Natural Whey Verde Campo', q: '1 unidade (250 g)', k: 190, p: 21, g: 1.5, c: 22},
+};
+const PROT = {
+  coxa: {n: 'Coxa sem pele', q: '170 g', v: V(284, 45.7, 9.9, 0)},
+  peito: {n: 'Peito grelhado', q: '140 g', v: V(223, 44.8, 3.5, 0)},
+  sobrecoxa: {n: 'Sobrecoxa sem pele', q: '155 g', v: V(361, 45.3, 18.6, 0)},
+  lombo: {n: 'Lombo suíno', q: '125 g', v: V(262, 44.6, 8, 0)},
+  tilapia: {n: 'Tilápia', q: '185 g', v: V(222, 44.4, 4.6, 0)},
+  peru: {n: 'Peru ou chester', q: '160 g', v: V(264, 44.8, 8.8, 0), festa: 1},
+  pernil: {n: 'Pernil', q: '140 g', v: V(367, 44.9, 19.5, 0), festa: 1},
+};
+const SIZE = {
+  leve: {n: 'Leve', k: '~900 kcal', v: V(900, 35, 40, 100), ex: 'Referência: 2 fatias de pizza e 1 lata de cerveja'},
+  media: {n: 'Média', k: '~1.400 kcal', v: V(1400, 45, 60, 170), ex: 'Referência: 3 fatias de pizza e 2 latas de cerveja'},
+  grande: {n: 'Grande', k: '~2.000 kcal', v: V(2000, 60, 85, 235), ex: 'Referência: ceia farta, rodízio ou 5 fatias de pizza e 1 lata'},
+};
+const EXTRA = {fruta: {n: 'fruta', v: FRUTA}, amend: {n: 'amendoim (25 g)', v: AMEND}};
+
+const OPT = {
+  crep: {n: 'Crepioca e shake', d: 'Crepioca de 3 ovos com 10–15 g de goma e requeijão light, mais 200 ml de leite integral com 1 medida de whey', v: F => add(fv(F.ovos), fv(F.goma), fv(F.req), fv(F.leite), fv(F.whey))},
+  crep1: {n: 'Só a crepioca', d: 'Crepioca de 3 ovos com goma e requeijão light, sem o shake', v: F => add(fv(F.ovos), fv(F.goma), fv(F.req))},
+  shake: {n: 'Shake', d: '200 ml de leite integral com 1 medida (31 g) de whey', v: F => add(fv(F.leite), fv(F.whey))},
+  nwhey: {n: 'Natural Whey', d: '1 unidade; só em casa, porque precisa de geladeira', v: F => fv(F.nwhey)},
+  casa: {n: 'Prato em casa', d: 'Porção de proteína, 250 g de arroz, 200 g de feijão e salada com fio de azeite', pr: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(250), FEIJAO(200), SALADA)},
+  enx: {n: 'Prato enxuto', d: 'Porção de proteína, salada com fio de azeite e 100 g de arroz', pr: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(100), SALADA)},
+  self: {n: 'Self-service', d: 'Prato de ~600 g: ~150 g de grelhado, ~200 g de arroz, ~150 g de feijão e salada', tip: 'Monte nesta ordem: proteína, arroz e feijão, salada. Fritura, farofa, molho cremoso ou maionese: no máximo 1 colher, porque os mesmos 600 g podem passar de 1.000 kcal.', v: () => V(720, 60, 22, 70)},
+  pf: {n: 'PF com grelhado', d: 'Grelhado, arroz, feijão e salada', tip: 'Monte nesta ordem: proteína, arroz e feijão, salada.', v: () => V(800, 45, 27, 95)},
+  pff: {n: 'PF com fritas', d: 'PF com ~100 g de batata frita', tip: 'Dá para trocar as fritas por salada ou legumes, ou comer metade.', v: () => V(1070, 50, 40, 131)},
+  sobras: {n: 'Sobras', d: 'Porção de proteína, 200 g de arroz e 100 g de feijão', pr: 1, v: (F, s) => add(PROT[s.pr].v, ARROZ(200), FEIJAO(100))},
+  atum: {n: 'Sanduíche de atum', d: '1 lata de atum Gomes da Costa, pão de forma e 1 colher de requeijão light', b: 1, a: 1, v: (F, s) => add(fv(s.a === 'verde' ? F.atum2 : F.atum), mul(fv(F.pao), s.b), fv(F.req))},
+  frango: {n: 'Sanduíche de frango', d: '120 g de frango desfiado, pão de forma e 1 colher de requeijão light', b: 1, v: (F, s) => add(FRANGO, mul(fv(F.pao), s.b), fv(F.req))},
+  livre: {n: 'Livre', d: 'Escolha livre, do tamanho de uma refeição', sz: 1, tip: 'Álcool alternado com água. Rodízio não é o padrão.', v: (F, s) => SIZE[s.s].v},
+  pulei: {n: 'Não comi', d: 'Fica fora da conta do dia', v: () => V()},
+};
+const TPL = {
+  cafe: {n: 'Café da manhã', o: ['crep', 'crep1', 'pulei'], x: ['fruta']},
+  cheg: {n: 'Café ao chegar', o: ['crep', 'crep1', 'pulei'], x: ['fruta']},
+  lanche: {n: 'Lanche', o: ['shake', 'nwhey', 'pulei'], x: ['fruta', 'amend']},
+  almoco: {n: 'Almoço', o: ['casa', 'self', 'pf', 'pff', 'livre', 'pulei'], x: ['fruta']},
+  enx: {n: 'Almoço', o: ['enx', 'casa', 'self', 'pf', 'pulei'], x: ['fruta']},
+  princ: {n: 'Refeição principal', o: ['casa', 'sobras', 'self', 'pf', 'pulei'], x: ['fruta']},
+  jantar: {n: 'Jantar', o: ['sobras', 'atum', 'frango', 'livre', 'pulei'], x: ['fruta', 'amend']},
+  ceia: {n: 'Ceia', o: ['livre', 'sobras', 'atum', 'pulei'], x: []},
+  madr: {n: 'Shake no plantão', o: ['shake', 'pulei'], x: ['fruta']},
+  refor: {n: 'Lanche reforçado', o: ['atum', 'frango', 'shake', 'nwhey'], x: ['fruta', 'amend']},
+  cheg2: {n: 'Ao chegar em casa', o: ['shake', 'atum', 'frango', 'pulei'], x: ['fruta']},
+};
+const DT = {
+  rot: {n: 'Rotina no HNSA', cls: 'rot', sh: [7, 14], note: 'Shake por volta das 10 h e almoço em casa às 14–15 h. Natural Whey à tarde, se bater fome.', m: [['cafe', '06:00'], ['lanche', '10:00', {x: ['fruta']}], ['almoco', '14:30', {o: 'casa', x: ['fruta']}], ['jantar', '20:30']]},
+  casa: {n: 'Dia em casa', cls: 'casa', note: 'Dia-modelo: café e lanche fixos, almoço e jantar com porção de proteína.', m: [['cafe', '09:00'], ['almoco', '13:00', {o: 'casa', x: ['fruta']}], ['lanche', '17:00', {x: ['fruta']}], ['jantar', '20:30']]},
+  dia: {n: 'Plantão diurno', cls: 'dia', sh: [7, 19], note: 'Shaker com whey e leite UHT de 200 ml na mochila. Almoço no refeitório ou restaurante com as regras do PF.', m: [['cafe', '06:00'], ['almoco', '12:00', {o: 'pf', x: ['fruta']}], ['lanche', '16:00', {x: ['fruta']}], ['jantar', '20:00']]},
+  noite: {n: 'Plantão noturno', cls: 'noite', sh: [19, 7], note: 'Refeição principal antes de sair. De madrugada, só o shake. Se dormir até tarde, marque o café como não comido.', m: [['cafe', '09:30'], ['almoco', '13:30', {o: 'casa'}], ['princ', '17:30', {o: 'casa'}], ['madr', '00:30']]},
+  pos: {n: 'Pós-noturno', cls: 'pos', tail: [0, 7], sl: [8, 13], note: 'Café fixo ao chegar e depois dormir. Hoje, sem buscar déficit.', m: [['cheg', '07:30'], ['almoco', '14:00', {o: 'casa', x: ['fruta']}], ['lanche', '17:30', {x: ['fruta']}], ['jantar', '20:30']]},
+  inter: {n: 'Plantão intermediário', cls: 'inter', sh: [17, 23], note: 'Café, treino e almoço em casa; lanche reforçado às 16 h.', m: [['cafe', '08:00'], ['almoco', '12:30', {o: 'casa', x: ['fruta']}], ['refor', '16:00', {o: 'atum', x: ['fruta']}], ['cheg2', '23:30']]},
+  ceia: {n: 'Ceia', cls: 'festa', note: 'Café e lanche fixos e almoço enxuto; a ceia é a refeição livre. Álcool alternado com água.', m: [['cafe', '08:00'], ['enx', '13:00', {pr: 'coxa'}], ['lanche', '17:00', {x: ['fruta']}], ['ceia', '22:00', {o: 'livre', s: 'grande'}]]},
+  festa: {n: 'Festa', cls: 'festa', note: 'Almoço livre; jantar normal, com sobras da ceia (peru, chester, pernil ou lombo) como porção de proteína.', m: [['cafe', '09:00'], ['almoco', '13:00', {o: 'livre', s: 'media'}], ['lanche', '17:00', {x: ['fruta']}], ['jantar', '20:30', {o: 'sobras', pr: 'peru'}]]},
+};
+const EDIT_TYPES = ['rot', 'casa', 'dia', 'noite', 'pos', 'inter'];
+
+/* ---------- calendário do plano ---------- */
+const CAL = {};
+['2026-12-17', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-28', '2026-12-29', '2026-12-30'].forEach(k => { CAL[k] = {t: 'rot'}; });
+CAL['2026-12-18'] = {t: 'rot', fr: 1};
+CAL['2026-12-19'] = {t: 'casa', fr: 1, lb: 'Fim de semana'};
+CAL['2026-12-20'] = {t: 'casa', lb: 'Fim de semana', jd: 'atum', nt: 'Domingo planejado: um sanduíche resolve o jantar.'};
+CAL['2026-12-24'] = {t: 'ceia', lb: 'Véspera de Natal'};
+CAL['2026-12-25'] = {t: 'festa', lb: 'Natal'};
+CAL['2026-12-26'] = {t: 'casa', lb: 'Fim de semana', nt: 'As refeições livres desta semana já foram a ceia e o almoço de Natal: trocar, não somar.'};
+CAL['2026-12-27'] = {t: 'casa', lb: 'Fim de semana', nt: 'As refeições livres desta semana já foram a ceia e o almoço de Natal: trocar, não somar.'};
+CAL['2026-12-31'] = {t: 'ceia', lb: 'Réveillon'};
+const J = (d, t, w, o) => { CAL[`2027-01-${pad(d)}`] = Object.assign({t, w}, o || {}); };
+J(1, 'festa', null, {lb: 'Ano-Novo', nt: 'O almoço livre de Ano-Novo já é a refeição livre do dia; jantar normal, com sobras da ceia.'});
+J(2, 'casa', null, {lb: 'Folga'}); J(3, 'dia', 'Poli'); J(4, 'dia', 'UPA'); J(5, 'casa', null, {lb: 'Sem plantão', fr: 1});
+J(6, 'inter', 'Poli'); J(7, 'dia', 'CTI-Emergência'); J(8, 'noite', 'UPA'); J(9, 'pos'); J(10, 'dia', 'Poli');
+J(11, 'dia', 'UPA'); J(12, 'noite', 'UPA'); J(13, 'pos'); J(14, 'dia', 'UPA'); J(15, 'dia', 'CTI-Emergência', {fr: 1});
+J(16, 'casa', null, {lb: 'Sem plantão'}); J(17, 'dia', 'Poli'); J(18, 'dia', 'UPA'); J(19, 'noite', 'UPA'); J(20, 'pos', null, {fr: 1});
+J(21, 'inter', 'UPA'); J(22, 'dia', 'UPA'); J(23, 'dia', 'Poli', {fr: 1, nt: 'Jantar livre hoje ou amanhã, um dos dois.'});
+J(24, 'casa', null, {lb: 'Folga', nt: 'Se o jantar livre não foi ontem, pode ser hoje: marque no lápis acima.'});
+J(25, 'inter', 'UPA'); J(26, 'dia', 'Poli', {fr: 1}); J(27, 'casa', null, {lb: 'Sem plantão'}); J(28, 'noite', 'Poli');
+J(29, 'pos', null, {fr: 1}); J(30, 'casa', null, {lb: 'Folga', fr: 1}); J(31, 'casa', null, {lb: 'Folga', nt: 'Último dia do estágio de urgência e emergência.'});
+
+/* ---------- armazenamento ---------- */
+const Store = {mode: 'loading', col: null, ready: false, docs: {}, dirty: {}, saving: {}, again: {}, timers: {}};
+const LSK = 'dieta-recomp-v1';
+let syncState = 'conn', loadT = null;
+const lsLoad = () => { try { const s = localStorage.getItem(LSK); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
+const lsSave = () => { try { localStorage.setItem(LSK, JSON.stringify(Store.docs)); } catch (e) {} };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function editDoc(id, path, fn) {
+  const d = clone(Store.docs[id]) || {};
+  fn(d);
+  Store.docs[id] = d;
+  (Store.dirty[id] = Store.dirty[id] || new Set()).add(path);
+  clearTimeout(Store.timers[id]);
+  Store.timers[id] = setTimeout(() => flush(id), 120);
+  render();
+}
+const editDay = (k, path, fn) => editDoc('d' + k, path, fn);
+
+async function put(id, body) {
+  try { await Store.col.doc(id).set(body); }
+  catch (e) {
+    if (e && e.code === 'unavailable') { await sleep(500 + Math.random() * 900); await Store.col.doc(id).set(body); }
+    else throw e;
+  }
+}
+async function flush(id) {
+  if (Store.mode === 'local') { lsSave(); delete Store.dirty[id]; return; }
+  if (Store.mode !== 'db' || !Store.ready) return;
+  if (Store.saving[id]) { Store.again[id] = true; return; }
+  Store.saving[id] = true;
+  const paths = Store.dirty[id];
+  delete Store.dirty[id];
+  try { await put(id, clone(Store.docs[id]) || {}); if (syncState !== 'ok') setSync('ok'); }
+  catch (e) {
+    const s = Store.dirty[id] || new Set();
+    if (paths) paths.forEach(p => s.add(p));
+    Store.dirty[id] = s;
+    setSync(e && e.code === 'quota_exceeded' ? 'cheio' : 'falha');
+  }
+  Store.saving[id] = false;
+  if (Store.again[id]) { Store.again[id] = false; flush(id); }
+}
+function mergeDirty(id, server) {
+  const base = clone(server) || {};
+  const loc = Store.docs[id] || {};
+  Store.dirty[id].forEach(p => setP(base, p, getP(loc, p)));
+  Store.docs[id] = base;
+}
+function onSnap(snap) {
+  const fresh = !snap.metadata.fromCache;
+  const seen = new Set();
+  for (const d of snap.docs) {
+    seen.add(d.id);
+    const busy = (Store.dirty[d.id] && Store.dirty[d.id].size) || Store.saving[d.id];
+    if (busy) { if (fresh && !Store.ready && Store.dirty[d.id]) mergeDirty(d.id, d.data()); continue; }
+    Store.docs[d.id] = clone(d.data());
+  }
+  if (fresh) for (const id of Object.keys(Store.docs)) if (!seen.has(id) && !(Store.dirty[id] && Store.dirty[id].size) && !Store.saving[id]) delete Store.docs[id];
+  if (fresh && !Store.ready) {
+    Store.ready = true; clearTimeout(loadT); setSync('ok');
+    Object.keys(Store.dirty).forEach(id => flush(id));
+  }
+  render();
+}
+function useLocal() {
+  Store.mode = 'local';
+  const saved = lsLoad();
+  if (saved && typeof saved === 'object') for (const id of Object.keys(saved)) if (!(Store.dirty[id] && Store.dirty[id].size)) Store.docs[id] = saved[id];
+  Store.ready = true;
+  Object.keys(Store.dirty).forEach(id => flush(id));
+  setSync('local');
+  render();
+}
+async function connect() {
+  let c = window.claude;
+  if (!c && window.self === window.top) return useLocal();
+  for (let i = 0; !c && i < 10; i++) { await sleep(150); c = window.claude; }
+  if (!c || typeof c.use !== 'function') return useLocal();
+  let db = null, user = null, uid = null;
+  try { [db, user] = await Promise.all([c.use('db'), c.use('user')]); } catch (e) {}
+  try { uid = user ? await user.id() : null; } catch (e) {}
+  if (!db || !uid) return useLocal();
+  try { Store.col = db.collection('data/users/' + uid); } catch (e) { return useLocal(); }
+  Store.mode = 'db'; setSync('conn');
+  loadT = setTimeout(() => { if (!Store.ready) setSync('lento'); }, 10000);
+  Store.col.onSnapshot(onSnap, () => { clearTimeout(loadT); setSync('erro'); });
+}
+function setSync(s) { syncState = s; const el = $('#sync'); const t = {lento: 'Seus registros ainda não carregaram', erro: 'Registros fora do ar agora', falha: 'Não consegui salvar a última mudança', cheio: 'Espaço de dados cheio'}[s] || ''; el.textContent = t; el.hidden = !t; }
+const syncText = () => ({
+  ok: 'Salvo na sua conta: os registros aparecem em qualquer aparelho em que você abrir o app.',
+  conn: 'Conectando aos seus registros. O que você marcar agora é guardado assim que a conexão responder.',
+  lento: 'Seus registros ainda não carregaram. O que você marcar agora fica guardado e é enviado quando a conexão responder.',
+  erro: 'Os registros não estão acessíveis agora; as mudanças desta sessão podem não ser salvas.',
+  falha: 'A última mudança não foi salva; ela será enviada de novo na próxima alteração.',
+  cheio: 'O espaço de dados deste app está cheio.',
+  local: 'Salvo só neste navegador.',
+}[syncState] || '');
+
+/* ---------- configurações ---------- */
+function foods() {
+  const o = (Store.docs.settings || {}).f || {}, r = {};
+  for (const id of Object.keys(FOODS)) { const b = FOODS[id], u = o[id] || {}; r[id] = Object.assign({}, b, {k: num(u.k, b.k), p: num(u.p, b.p), g: num(u.g, b.g), c: num(u.c, b.c), ok: !!u.ok}); }
+  return r;
+}
+function cfg() { const s = Store.docs.settings || {}, t = s.t || {}; return {kcal: num(t.kcal, 2700), p: num(t.p, 180), g: num(t.g, 55), tdee: num(t.tdee, 3050), w0: num(s.w0, 81)}; }
+
+/* ---------- plano do dia ---------- */
+function planOf(k) {
+  const c = CAL[k] || {t: 'casa'};
+  const st = Store.docs['d' + k] || {};
+  const t = DT[st.t] ? st.t : c.t;
+  const ov = !!(st.t && st.t !== c.t);
+  const fr = st.fr != null ? !!st.fr : !!c.fr;
+  const T = DT[t];
+  const meals = T.m.map(([slot, time, def], i) => ({slot, time, i, def: fr && slot === 'jantar' ? {o: 'livre', s: 'media'} : Object.assign({}, def || {}, slot === 'jantar' && c.jd && !ov ? {o: c.jd} : {})}));
+  return {k, t, T, c, st, fr, ov, meals};
+}
+function selOf(P, m) {
+  const sv = (P.st.m || {})[m.slot] || {}, d = m.def, tp = TPL[m.slot];
+  const s = {o: sv.o || d.o || tp.o[0], pr: sv.pr || d.pr || null, b: sv.b === 2 ? 2 : 3, a: sv.a === 'verde' ? 'verde' : 'azul', s: sv.s || d.s || 'media', x: Array.isArray(sv.x) ? sv.x.filter(x => EXTRA[x]) : (d.x || []), d: !!sv.d};
+  if (!OPT[s.o]) s.o = tp.o[0];
+  if (!s.pr) {
+    s.pr = 'coxa';
+    if (s.o === 'sobras') { const L = P.meals.find(x => x !== m && (x.slot === 'almoco' || x.slot === 'enx')); if (L) { const ls = selOf(P, L); if (OPT[ls.o].pr) s.pr = ls.pr; } }
+  }
+  if (!PROT[s.pr]) s.pr = 'coxa';
+  if (!SIZE[s.s]) s.s = 'media';
+  return s;
+}
+function valOf(s) { if (s.o === 'pulei') return V(); const F = foods(); let v = OPT[s.o].v(F, s); s.x.forEach(x => { v = add(v, EXTRA[x].v); }); return v; }
+const QUICK = [
+  ['shake', 'Shake', F => add(fv(F.leite), fv(F.whey))],
+  ['nwhey', 'Natural Whey', F => fv(F.nwhey)],
+  ['cafe', 'Café fixo', F => OPT.crep.v(F)],
+  ['fruta', 'Fruta', () => FRUTA],
+  ['amend', 'Amendoim, 25 g', () => AMEND],
+  ['paoreq', 'Pão com requeijão', F => add(fv(F.pao), fv(F.req))],
+  ['salg', 'Salgado de lanchonete', () => V(300, 8, 16, 31)],
+  ['doce', 'Doce ou sobremesa', () => V(250, 3, 11, 35)],
+  ['cerv', 'Cerveja, 1 lata', () => V(150, 1.6, 0, 12)],
+  ['refri', 'Refrigerante, 1 lata', () => V(140, 0, 0, 35)],
+];
+const QM = {}; QUICK.forEach(q => { QM[q[0]] = q; });
+const xVal = e => e.q && QM[e.q] ? QM[e.q][2](foods()) : V(num(e.k, 0), num(e.p, 0), 0, 0);
+const xName = e => e.q && QM[e.q] ? QM[e.q][1] : (e.n ? String(e.n) : 'Outro');
+function dayT(k) {
+  const P = planOf(k);
+  let plan = V(), done = V(), free = 0, nd = 0;
+  const rows = P.meals.map(m => { const s = selOf(P, m), v = valOf(s); plan = add(plan, v); if (s.d) { done = add(done, v); nd++; } if (s.o === 'livre') free += v.k; return {m, s, v}; });
+  const xs = (Array.isArray(P.st.x) ? P.st.x : []).map(e => ({e, v: xVal(e)}));
+  xs.forEach(x => { plan = add(plan, x.v); done = add(done, x.v); });
+  return {P, rows, xs, plan, done, free, nd, logged: nd > 0 || xs.length > 0};
+}
+const title = P => (!P.ov && P.c.lb) ? P.c.lb : P.T.n;
+function sub(P) {
+  const w = !P.ov && P.c.w ? P.c.w + ', ' : '';
+  return {rot: 'Estágio de manhã, almoço em casa', dia: w + 'das 7 às 19 h', noite: w + 'das 19 às 7 h', inter: w + 'das 17 às 23 h', pos: 'Saída do plantão às 7 h; sono pela manhã', ceia: 'Ceia livre à noite', festa: 'Almoço livre'}[P.t] || (title(P) === 'Dia em casa' ? 'Sem plantão' : 'Dia em casa');
+}
+const freeLabel = P => P.t === 'ceia' ? 'Ceia livre' : P.t === 'festa' ? 'Almoço livre' : P.fr ? 'Jantar livre' : '';
+
+/* ---------- peso e decisões ---------- */
+const fieldList = f => DAYS.map(k => ({k, v: (Store.docs['d' + k] || {})[f]})).filter(x => typeof x.v === 'number');
+function avg7(k) { const a = addD(k, -6), xs = fieldList('w').filter(x => x.k >= a && x.k <= k); return xs.length >= 3 ? xs.reduce((s, x) => s + x.v, 0) / xs.length : null; }
+function slope(pts) {
+  const n = pts.length, xs = pts.map(p => idx(p.k)), ys = pts.map(p => p.v);
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  return sxx ? sxy / sxx * 7 : 0;
+}
+function trend(k, from) {
+  const a = from || addD(k, -13), pts = fieldList('w').filter(x => x.k >= a && x.k <= k);
+  if (pts.length < 6 || idx(pts[pts.length - 1].k) - idx(pts[0].k) < 9) return null;
+  return slope(pts);
+}
+function waistTrend(k) {
+  const xs = fieldList('cin').filter(x => x.k <= k && x.k >= addD(k, -24));
+  if (xs.length < 2 || idx(xs[xs.length - 1].k) - idx(xs[0].k) < 10) return null;
+  const d = xs[xs.length - 1].v - xs[0].v; return d <= -0.5 ? 'down' : d >= 0.5 ? 'up' : 'flat';
+}
+function strength(k) { const xs = DAYS.filter(x => x <= k && x >= addD(k, -13)).map(x => (Store.docs['d' + x] || {}).fo).filter(Boolean); return xs.length ? xs[xs.length - 1] : null; }
+function zone(avg) {
+  const c = cfg(), r = Math.max(0, (c.tdee - avg) / 1100);
+  if (avg < c.tdee - 605) return {id: 'fast', n: 'Rápido demais', r, tip: 'Ritmo previsto acima de 0,55 kg por semana. Some ~150–200 kcal de carboidrato nos dias de plantão (arroz, pão ou fruta); a proteína não muda.'};
+  if (avg < Math.min(c.kcal, c.tdee - 440)) return {id: 'quick', n: 'Um pouco rápido', r, tip: 'Ritmo previsto um pouco acima de 0,4 kg por semana, ainda sem pedir ajuste. Em dia de mais fome, 25 g de amendoim ou uma concha extra de feijão; se a força cair, some carboidrato.'};
+  if (avg <= c.kcal) return {id: 'alvo', n: 'No alvo', r, tip: 'Semana dentro do cenário A. Siga assim.'};
+  if (avg <= c.tdee - 220) return {id: 'ok', n: 'Aceitável', r, tip: 'Dentro da faixa de perda. Para voltar ao alvo, deixe o domingo planejado.'};
+  if (avg <= c.tdee - 110) return {id: 'lento', n: 'Lento', r, tip: 'Leve o fim de semana ao cenário A: dois jantares livres de ~1.400 kcal e domingo planejado.'};
+  return {id: 'manut', n: 'Manutenção', r, tip: 'Nesse ritmo a semana fica em manutenção. Prefira jantares livres médios aos grandes.'};
+}
+function decision(k) {
+  const tr = trend(k), wst = waistTrend(k), fo = strength(k);
+  const basis = tr == null ? '' : `Tendência de 2 semanas: ${tr <= 0 ? 'perda' : 'ganho'} de ${nf1.format(Math.abs(tr))} kg por semana${wst ? `; cintura ${{down: 'caindo', flat: 'estável', up: 'subindo'}[wst]}` : ''}${fo ? `; força ${{up: 'subindo', flat: 'estável', down: 'caindo'}[fo]}` : ''}.`;
+  if (k < '2027-01-05') return {id: 'obs', n: 'Só observar', d: 'Dezembro tem dados ruidosos por causa das festas. A primeira janela limpa para decidir vai de 05 a 19/01; até lá, registre o peso e siga o plano.', basis};
+  if (tr == null) return {id: 'obs', n: 'Faltam pesagens', d: 'A decisão usa a tendência de 2 semanas: registre o peso em jejum na maioria dos dias.', basis};
+  const loss = -tr;
+  if (loss > 0.55 || fo === 'down') return {id: 'mais', n: 'Somar carboidrato', d: 'Somar 150–200 kcal de carboidrato por dia (+40–50 g), nos dias de rotina. A proteína não muda.', basis};
+  if (loss >= 0.2) return {id: 'manter', n: 'Manter', d: loss > 0.4 ? 'Perda no limite de cima da faixa. Manter e acompanhar a força.' : 'Perda dentro da faixa de 0,2–0,4 kg por semana.', basis};
+  if (loss >= 0.1) return wst === 'down' && fo !== 'down' ? {id: 'manter', n: 'Manter', d: 'Perda lenta, com cintura caindo e força mantida: é recomposição.', basis} : {id: 'obs', n: 'Observar', d: 'Perda de 0,1–0,2 kg por semana. Mantenha e meça a cintura; se ela não cair, leve o fim de semana ao cenário A.', basis};
+  if (wst === 'down') return {id: 'manter', n: 'Manter', d: 'O peso parou, mas a cintura está caindo: recomposição em andamento.', basis};
+  return {id: 'menos', n: 'Ajustar', d: `Primeiro, levar o fim de semana ao cenário A. Se não bastar, tirar 30–40 g de carboidrato dos dias de rotina.${wst ? '' : ' Antes, meça a cintura: se ela estiver caindo, mantenha.'}`, basis};
+}
+function calib() {
+  const a = '2027-01-05', b = '2027-01-19';
+  if (today() < b) return null;
+  const ks = DAYS.filter(k => k >= a && k <= b), ts = ks.map(dayT).filter(t => t.nd >= 3);
+  const pts = fieldList('w').filter(x => x.k >= a && x.k <= b);
+  if (ts.length < 10 || pts.length < 8) return {need: true};
+  const intake = ts.reduce((s, t) => s + t.plan.k, 0) / ts.length;
+  return {tdee: intake - slope(pts) * 1100, intake};
+}
+
+/* ---------- interface ---------- */
+const TABS = ['hoje', 'semana', 'progresso', 'guia'];
+const WEEKS = []; const weekOf = k => { const d = parse(k); return addD(k, -((d.getDay() + 6) % 7)); };
+for (let w = weekOf(START); w <= END; w = addD(w, 7)) WEEKS.push(w);
+const UI = {tab: 'hoje', day: clampK(today()), open: null, wk: null, sheet: null};
+let pending = false;
+const chip = (act, v, label, on, tog) => `<button type="button" class="chip${tog ? ' tog' : ''}${on ? ' on' : ''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+
+function render() {
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') && !ae.closest('#sheet')) { pending = true; return; }
+  pending = false;
+  $('#strip').hidden = UI.tab !== 'hoje';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + UI.tab));
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.tab === UI.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (UI.tab === 'hoje') { renderStrip(); renderHoje(); }
+  else if (UI.tab === 'semana') renderSemana();
+  else if (UI.tab === 'progresso') renderProg();
+  else renderGuia();
+}
+
+function renderStrip() {
+  const s = $('#strip'), sl = s.scrollLeft, td = today();
+  let h = '', lastM = -1;
+  for (const k of DAYS) {
+    const d = parse(k), P = planOf(k), fl = freeLabel(P);
+    if (d.getMonth() !== lastM) { h += `<span class="mo" aria-hidden="true">${MS[d.getMonth()]}</span>`; lastM = d.getMonth(); }
+    h += `<button type="button" class="dc tc-${P.T.cls}${k === UI.day ? ' sel' : ''}${k === td ? ' td' : ''}" data-k="${k}" aria-pressed="${k === UI.day}" aria-label="${WDL[d.getDay()]}, ${d.getDate()} de ${ML[d.getMonth()]}: ${esc(title(P))}${fl ? ', ' + fl.toLowerCase() : ''}"><span class="w">${WD[d.getDay()]}</span><span class="n">${d.getDate()}</span><i class="bar"></i>${fl ? '<i class="dot"></i>' : ''}</button>`;
+  }
+  s.innerHTML = h; s.scrollLeft = sl;
+}
+function centerSel() { const s = $('#strip'), b = s.querySelector('.dc.sel'); if (b) s.scrollLeft = b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2; }
+
+function dialSVG(T, isToday) {
+  const P = T.P, D = P.T, R = 112, C = 150;
+  const ang = h => (h % 24) / 24 * Math.PI * 2 - Math.PI / 2;
+  const pt = (h, r) => [C + r * Math.cos(ang(h)), C + r * Math.sin(ang(h))];
+  const f = x => x.toFixed(1);
+  const arc = (h1, h2, r) => { const a = pt(h1, r), b = pt(h2, r), span = ((h2 - h1) % 24 + 24) % 24; return `M${f(a[0])} ${f(a[1])}A${r} ${r} 0 ${span > 12 ? 1 : 0} 1 ${f(b[0])} ${f(b[1])}`; };
+  let s = `<svg class="dial" viewBox="0 0 300 300" role="img" aria-label="Relógio de 24 horas${D.sh ? `: turno das ${D.sh[0]} às ${D.sh[1]} h` : ''}; ${T.nd} de ${T.rows.length} refeições marcadas; ${kc(T.done.k)} de ${kc(T.plan.k)} kcal">`;
+  s += `<circle class="d-track" cx="${C}" cy="${C}" r="${R}"/>`;
+  if (D.sh) s += `<path class="d-shift" d="${arc(D.sh[0], D.sh[1], R)}"/>`;
+  if (D.tail) s += `<path class="d-shift tail" d="${arc(D.tail[0], D.tail[1], R)}"/>`;
+  if (D.sl) { s += `<path class="d-sleep" d="${arc(D.sl[0], D.sl[1], R + 17)}"/>`; const q = pt((D.sl[0] + D.sl[1]) / 2, R + 30); s += `<text class="d-sl" x="${f(q[0])}" y="${f(q[1])}" text-anchor="start" dominant-baseline="central">sono</text>`; }
+  for (let h = 0; h < 24; h++) { const big = h % 6 === 0, a = pt(h, R - (big ? 18 : 13)), b = pt(h, R - 9); s += `<line class="d-tick${big ? ' big' : ''}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`; }
+  [0, 6, 12, 18].forEach(h => { const q = pt(h, R - 31); s += `<text class="d-hr" x="${f(q[0])}" y="${f(q[1])}" text-anchor="middle" dominant-baseline="central">${h}h</text>`; });
+  if (isToday) { const n = new Date(), h = n.getHours() + n.getMinutes() / 60, a = pt(h, R + 9), b = pt(h, R - 9); s += `<line class="d-now" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`; }
+  T.rows.forEach(({m, s: sel}) => { const [hh, mm] = m.time.split(':').map(Number), q = pt(hh + mm / 60, R); s += `<g class="d-m${sel.d ? ' done' : ''}${sel.o === 'livre' ? ' free' : ''}${sel.o === 'pulei' ? ' skip' : ''}"><circle cx="${f(q[0])}" cy="${f(q[1])}" r="12.5"/><text x="${f(q[0])}" y="${f(q[1])}">${m.i + 1}</text></g>`; });
+  s += `<text class="d-big" x="${C}" y="${C + 4}">${kc(T.done.k)}</text><text class="d-of" x="${C}" y="${C + 30}">de ${kc(T.plan.k)} kcal</text></svg>`;
+  return s;
+}
+function macros(T) {
+  const c = cfg();
+  const cell = (n, done, plan, col, note) => `<div>${n}<b>${gr(done)} g</b>${note}<i style="--w:${plan > 0 ? Math.min(100, done / plan * 100) : 0}%;--mc:${col}"></i></div>`;
+  const pl = T.plan.p < c.p - 0.5;
+  return cell('Proteína', T.done.p, Math.max(T.plan.p, c.p), 'var(--band-done,var(--prot))', pl ? `<span class="low">plano: ${gr(T.plan.p)} g</span>` : `de ${gr(T.plan.p)} g`) +
+    cell('Gordura', T.done.g, T.plan.g, 'var(--fat)', `de ${gr(T.plan.g)} g`) +
+    cell('Carboidrato', T.done.c, T.plan.c, 'var(--carb)', `de ${gr(T.plan.c)} g`);
+}
+function whatText(s) {
+  const o = OPT[s.o], parts = [o.n];
+  if (o.pr) parts.push(PROT[s.pr].n.toLowerCase());
+  if (o.a) parts.push(`lata ${s.a}`);
+  if (o.b) parts.push(`${s.b} fatias de pão`);
+  if (o.sz) parts.push(`tamanho ${SIZE[s.s].n.toLowerCase()}`);
+  let t = parts.join(', ');
+  if (s.x.length && s.o !== 'pulei') t += ' + ' + s.x.map(x => EXTRA[x].n).join(' + ');
+  return t;
+}
+function panelHTML(P, m, s) {
+  const tp = TPL[m.slot], o = OPT[s.o], festa = P.k >= '2026-12-24' && P.k <= '2027-01-02';
+  let h = `<div class="chips" role="group" aria-label="O que foi">${tp.o.map(id => chip('opt', id, OPT[id].n, s.o === id)).join('')}</div>`;
+  if (o.pr) h += `<p class="lbl">Proteína, porção de ~45 g</p><div class="chips">${Object.keys(PROT).filter(id => !PROT[id].festa || festa).map(id => chip('pr', id, `${PROT[id].n}<small>${PROT[id].q}</small>`, s.pr === id)).join('')}</div>`;
+  if (o.a) h += `<p class="lbl">Atum</p><div class="chips">${chip('a', 'azul', 'Lata azul<small>ao natural</small>', s.a === 'azul')}${chip('a', 'verde', 'Lata verde<small>com óleo</small>', s.a === 'verde')}</div>`;
+  if (o.b) h += `<p class="lbl">Pão</p><div class="chips">${chip('b', 2, '2 fatias', s.b === 2)}${chip('b', 3, '3 fatias', s.b === 3)}</div>`;
+  if (o.sz) h += `<p class="lbl">Tamanho</p><div class="chips">${Object.keys(SIZE).map(id => chip('s', id, `${SIZE[id].n}<small>${SIZE[id].k}</small>`, s.s === id)).join('')}</div><p class="desc">${SIZE[s.s].ex}.</p>`;
+  if (tp.x.length && s.o !== 'pulei') h += `<p class="lbl">Junto</p><div class="chips">${tp.x.map(x => chip('x', x, `+ ${EXTRA[x].n}`, s.x.includes(x), true)).join('')}</div>`;
+  h += `<p class="desc">${o.d}.</p>`;
+  if (o.tip) h += `<p class="tip">${ic('info')}<span>${o.tip}</span></p>`;
+  return h;
+}
+function mealHTML(P, r) {
+  const {m, s, v} = r, tp = TPL[m.slot], open = UI.open === m.slot;
+  return `<li class="ml${s.d ? ' done' : ''}${s.o === 'livre' ? ' free' : ''}${s.o === 'pulei' ? ' skip' : ''}${open ? ' open' : ''}" data-slot="${m.slot}">
+<span class="ml-t">${m.time}</span><span class="ml-n" aria-hidden="true">${m.i + 1}</span>
+<button type="button" class="ml-main" data-act="toggle" aria-expanded="${open}"><span class="ml-name">${tp.n}${ic('chevrondown')}</span><span class="ml-what">${esc(whatText(s))}</span><span class="ml-num">${s.o === 'pulei' ? 'fora da conta' : `<b>${kc(v.k)}</b> kcal, <b>${gr(v.p)} g</b> de proteína`}</span></button>
+<button type="button" class="ml-chk" data-act="done" aria-pressed="${s.d}" aria-label="${s.d ? 'Desmarcar' : 'Marcar'} ${tp.n.toLowerCase()} como feito">${ic('check')}</button>
+${open ? `<div class="ml-p">${panelHTML(P, m, s)}</div>` : ''}</li>`;
+}
+function notesHTML(P, T) {
+  const out = [], k = P.k, ev = P.t === 'ceia' || P.t === 'festa';
+  const main = (P.c.nt && !P.ov) ? P.c.nt : P.T.note;
+  if (ev) out.push(['free', 'partypopper', main]);
+  else {
+    if (P.fr) out.push(['free', 'utensilscrossed', 'Jantar livre: escolha livre, do tamanho de uma refeição (~1.400 kcal). Café, lanche e almoço seguem o plano, com ~150 g de proteína antes do jantar.']);
+    out.push(['', 'info', main]);
+  }
+  const nx = k < END ? planOf(addD(k, 1)) : null;
+  if (nx && nx.t === 'dia' && P.t !== 'dia') out.push(['warn', 'clock', P.fr ? 'Amanhã tem plantão às 7 h: o plano evita jantar livre na véspera.' : 'Amanhã tem plantão às 7 h: jantar planejado e dormir cedo.']);
+  const pv = k > START ? planOf(addD(k, -1)) : null;
+  if (pv && (pv.t === 'ceia' || pv.t === 'festa') && !ev) out.push(['', 'scale', 'Balança alta nos 2–3 dias depois de uma festa é esperada: não compensar com jejum; vale a média da semana.']);
+  if (!ev && T.plan.g < cfg().g - 0.5) out.push(['warn', 'trianglealert', `Gordura planejada de ~${gr(T.plan.g)} g, abaixo do piso de ${cfg().g} g: coxa, sobrecoxa ou lombo numa das refeições, ou 25 g de amendoim.`]);
+  if (k === today() && new Date().getHours() >= 17 && T.plan.p < cfg().p - 4) out.push(['warn', 'trianglealert', `A proteína planejada de hoje fecha em ~${gr(T.plan.p)} g. Um shake antes de dormir completa.`, 'addshake']);
+  const F = foods(), tbc = ['whey', 'atum'].filter(id => F[id].tbc && !F[id].ok);
+  const res = out.slice(0, 4);
+  if (tbc.length) res.push(['', 'pencil', `Valores ${tbc.length > 1 ? 'do whey e do atum' : tbc[0] === 'whey' ? 'do whey' : 'do atum'} ainda provisórios.`, 'openset']);
+  return res.map(([cl, i, t, act]) => `<p class="note ${cl}">${ic(i)}<span>${t}${act ? ` <button type="button" class="lnk" data-act="${act}">${act === 'openset' ? 'Corrigir pelo rótulo' : 'Adicionar shake'}</button>` : ''}</span></p>`).join('');
+}
+function renderHoje() {
+  const k = UI.day, T = dayT(k), P = T.P, d = parse(k), isT = k === today(), fl = freeLabel(P), st = P.st;
+  const lastW = fieldList('w').filter(x => x.k <= k).pop();
+  const all = T.rows.every(r => r.s.d);
+  $('#v-hoje').innerHTML = `<div class="hoje">
+<div class="band tc-${P.T.cls}">
+  <div class="b-top"><div>
+    <p class="b-date">${WDL[d.getDay()]}, ${d.getDate()} de ${ML[d.getMonth()]}${isT ? '<span class="b-today">hoje</span>' : ''}</p>
+    <h2 class="b-title">${esc(title(P))}</h2>
+    <p class="b-sub">${esc(sub(P))}</p>
+    ${fl ? `<p class="b-free">${ic('utensilscrossed')}${fl}</p>` : ''}
+  </div><button type="button" class="ib" data-act="dayedit" aria-label="Ajustar este dia">${ic('pencil')}</button></div>
+  ${dialSVG(T, isT)}
+  <div class="mac">${macros(T)}</div>
+</div>
+<div>
+  <div class="notes">${notesHTML(P, T)}</div>
+  <ol class="tl" id="meals">${T.rows.map(r => mealHTML(P, r)).join('')}</ol>
+  ${all ? '' : `<div class="dayact"><button type="button" class="btn" data-act="alldone">${ic('check')}Marcar o dia como feito</button></div>`}
+  <section class="sec"><div class="sec-h"><h3>Fora do plano</h3><button type="button" class="btn" data-act="addx">${ic('plus')}Adicionar</button></div>
+    ${T.xs.length ? `<ul class="xl">${T.xs.map((x, i) => `<li><span>${esc(xName(x.e))}</span><span class="xn">${kc(x.v.k)} kcal</span><button type="button" class="ib" data-act="delx" data-v="${i}" aria-label="Remover ${esc(xName(x.e))}">${ic('x')}</button></li>`).join('')}</ul>` : '<p class="hint">Salgado na UPA, bolo de aniversário, cerveja: entra aqui e conta no dia.</p>'}
+  </section>
+  <section class="sec"><h3>Medidas do dia</h3>
+    <div class="fields">
+      <div class="fld"><label for="in-w">${ic('scale')}Peso em jejum</label><div class="inp"><input id="in-w" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${nf1.format(lastW ? lastW.v : cfg().w0)}" value="${typeof st.w === 'number' ? nf1.format(st.w) : ''}"><span>kg</span></div></div>
+      <div class="fld"><label for="in-cin">${ic('ruler')}Cintura</label><div class="inp"><input id="in-cin" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="1 vez por semana" value="${typeof st.cin === 'number' ? nf1.format(st.cin) : ''}"><span>cm</span></div></div>
+    </div>
+    <p class="hint">Peso depois de urinar, antes de comer. Cintura sempre no mesmo ponto e com a mesma fita.</p>
+  </section>
+</div></div>`;
+}
+
+function weekTitle(ws) { const a = parse(ws), b = parse(addD(ws, 6)); return a.getMonth() === b.getMonth() ? `${a.getDate()} a ${b.getDate()} de ${ML[b.getMonth()]}` : `${a.getDate()} de ${ML[a.getMonth()]} a ${b.getDate()} de ${ML[b.getMonth()]}`; }
+function renderSemana() {
+  const ws = UI.wk || weekOf(clampK(today())), wi = WEEKS.indexOf(ws), c = cfg(), td = today();
+  const rows = [0, 1, 2, 3, 4, 5, 6].map(j => { const k = addD(ws, j); return k < START || k > END ? {k, out: true} : Object.assign({k}, dayT(k)); });
+  const inr = rows.filter(r => !r.out), n = inr.length;
+  const avg = Math.round(inr.reduce((a, r) => a + r.plan.k, 0) / n / 10) * 10, z = zone(avg);
+  const protOk = inr.filter(r => r.plan.p >= c.p - 0.5).length;
+  const frees = []; inr.forEach(r => r.rows.forEach(x => { if (x.s.o === 'livre') frees.push(r.k); }));
+  const past = inr.filter(r => r.k <= td), logged = past.filter(r => r.logged).length;
+  const max = Math.max(3400, ...inr.map(r => r.plan.k)) * 1.12;
+  const pc = v => (v / max * 100).toFixed(2) + '%';
+  const lo = 2300, hi = 3100, cut = [c.tdee - 605, Math.min(c.kcal, c.tdee - 440), c.kcal, c.tdee - 220, c.tdee - 110].map(v => Math.min(hi, Math.max(lo, v)));
+  const segs = [[lo, cut[0], 'var(--free-soft)'], [cut[0], cut[1], 'color-mix(in srgb,var(--prot) 40%,var(--bg))'], [cut[1], cut[2], 'var(--prot)'], [cut[2], cut[3], 'color-mix(in srgb,var(--prot) 40%,var(--bg))'], [cut[3], cut[4], 'light-dark(#f3d3a3,#6b4a1c)'], [cut[4], hi, 'var(--line)']];
+  const mk = Math.min(100, Math.max(0, (avg - lo) / (hi - lo) * 100));
+  $('#v-semana').innerHTML = `<div class="wk">
+<div class="wk-nav"><button type="button" class="ib" data-act="wprev" aria-label="Semana anterior"${wi <= 0 ? ' disabled' : ''}>${ic('chevronleft')}</button><h2>${weekTitle(ws)}</h2><button type="button" class="ib" data-act="wnext" aria-label="Próxima semana"${wi >= WEEKS.length - 1 ? ' disabled' : ''}>${ic('chevronright')}</button></div>
+<div class="hero"><p class="big">${kc(avg)}</p><p class="unit">kcal por dia, em média, somando o que foi marcado e o que está planejado${n < 7 ? `. Semana parcial: ${n} dias do plano` : ''}</p>
+<div class="zrow"><span class="zchip z-${z.id}">${z.n}</span><span class="zrate">ritmo previsto ~${nf1.format(z.r)} kg por semana</span></div></div>
+<div class="zscale" aria-hidden="true"><div class="zbar">${segs.map(([a, b, col]) => `<i style="flex:${Math.max(0, b - a)};background:${col}"></i>`).join('')}<b class="zm" style="left:${mk}%"></b></div><div class="zends"><span>perda mais rápida</span><span>manutenção</span></div></div>
+<div class="wch"><div class="plot">
+  <div class="gl" style="bottom:${pc(c.kcal)}"><span>média-alvo<b>${kc(c.kcal)}</b></span></div>
+  <div class="gl td" style="bottom:${pc(c.tdee)}"><span>gasto<b>~${kc(c.tdee)}</b></span></div>
+  ${rows.map(r => r.out ? '<div class="col"></div>' : `<div class="col"><span class="bv" style="bottom:${pc(r.plan.k)}">${kc(r.plan.k)}</span><div class="bar${r.logged ? '' : ' pl'}" style="height:${pc(r.plan.k)}">${r.free ? `<i class="bf" style="height:${(r.free / r.plan.k * 100).toFixed(1)}%"></i>` : ''}<i class="bp"></i></div></div>`).join('')}
+</div>
+<div class="xlab">${rows.map(r => `<span class="${r.k === td ? 'td' : ''}">${WD[parse(r.k).getDay()]}<b>${parse(r.k).getDate()}</b></span>`).join('')}</div></div>
+<ul class="stats">
+  <li><span>Proteína ≥ ${c.p} g: <b>${protOk} de ${n}</b> dias</span><span class="sq">${rows.map(r => `<i class="${r.out ? 'out' : r.plan.p >= c.p - 0.5 ? 'on' : ''}"></i>`).join('')}</span></li>
+  <li><span>Refeições livres: <b>${frees.length}</b></span><span>${frees.map(k => `<span class="fpill">${WD[parse(k).getDay()]} ${parse(k).getDate()}</span>`).join(' ')}</span></li>
+  ${past.length ? `<li><span>Dias com refeições marcadas</span><span><b>${logged} de ${past.length}</b></span></li>` : ''}
+</ul>
+<p class="para"><b>${z.n}.</b> ${z.tip}</p>
+<p class="para hint">Barras cheias: dias com refeições marcadas. Listradas: o que está planejado. Em framboesa, a parte das refeições livres.</p>
+</div>`;
+}
+
+let chartRO = null;
+function drawChart() {
+  const svg = $('#wchart'); if (!svg) return;
+  const Wd = Math.max(280, svg.clientWidth || 340), H = 230, m = {l: 34, r: 12, t: 18, b: 24};
+  const c = cfg(), ws = fieldList('w'), n = DAYS.length - 1, td = today();
+  const x = k => m.l + idx(k) / n * (Wd - m.l - m.r);
+  const band = k => [c.w0 - 0.2 * idx(k) / 7, c.w0 - 0.4 * idx(k) / 7];
+  let lo = band(END)[1], hi = c.w0;
+  ws.forEach(p => { lo = Math.min(lo, p.v); hi = Math.max(hi, p.v); });
+  lo = Math.floor((lo - 0.3) * 2) / 2; hi = Math.ceil((hi + 0.3) * 2) / 2;
+  const y = w => m.t + (hi - w) / (hi - lo) * (H - m.t - m.b);
+  const f = v => v.toFixed(1);
+  let s = `<rect class="cw" x="${f(x('2027-01-05'))}" y="${m.t}" width="${f(x('2027-01-19') - x('2027-01-05'))}" height="${H - m.t - m.b}"/><text class="cwl" x="${f((x('2027-01-05') + x('2027-01-19')) / 2)}" y="${m.t - 5}" text-anchor="middle">calibração</text>`;
+  const step = hi - lo > 5 ? 2 : hi - lo > 2.5 ? 1 : 0.5;
+  for (let w = Math.ceil(lo / step) * step; w <= hi + 1e-9; w += step) s += `<line class="gy" x1="${m.l}" x2="${Wd - m.r}" y1="${f(y(w))}" y2="${f(y(w))}"/><text class="ty" x="${m.l - 6}" y="${f(y(w))}" text-anchor="end" dominant-baseline="central">${step < 1 ? nf1.format(w) : nf0.format(w)}</text>`;
+  s += `<polygon class="corr" points="${[[START, 0], [END, 0], [END, 1], [START, 1]].map(([k, i]) => `${f(x(k))},${f(y(band(k)[i]))}`).join(' ')}"/>`;
+  s += `<text class="corl" x="${f(x(END) - 4)}" y="${f(y(band(END)[1]) + 14)}" text-anchor="end">faixa de 0,2–0,4 kg/sem</text>`;
+  ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'].forEach(k => { s += `<line class="fe" x1="${f(x(k))}" x2="${f(x(k))}" y1="${m.t}" y2="${H - m.b}"/>`; });
+  ['2026-12-17', '2026-12-24', '2026-12-31', '2027-01-07', '2027-01-14', '2027-01-21', '2027-01-28'].forEach(k => { s += `<text class="tx" x="${f(x(k))}" y="${H - 6}" text-anchor="middle">${dm(k)}</text>`; });
+  if (td >= START && td <= END) s += `<line class="nowl" x1="${f(x(td))}" x2="${f(x(td))}" y1="${m.t}" y2="${H - m.b}"/>`;
+  ws.forEach(p => { s += `<circle class="pt" cx="${f(x(p.k))}" cy="${f(y(p.v))}" r="3"/>`; });
+  const last = td > END ? END : td;
+  const ma = DAYS.filter(k => k <= last).map(k => ({k, v: avg7(k)})).filter(o => o.v != null);
+  if (ma.length > 1) { s += `<polyline class="ma" points="${ma.map(o => `${f(x(o.k))},${f(y(o.v))}`).join(' ')}"/>`; const e = ma[ma.length - 1]; s += `<text class="mal" x="${f(Math.min(x(e.k) + 6, Wd - m.r - 70))}" y="${f(y(e.v) - 10)}">média de 7 dias</text>`; }
+  if (!ws.length) s += `<text class="empty" x="${f((m.l + Wd - m.r) / 2)}" y="${f(m.t + 34)}" text-anchor="middle">Sem pesagens ainda</text>`;
+  svg.setAttribute('viewBox', `0 0 ${Wd} ${H}`);
+  svg.setAttribute('height', H);
+  svg.innerHTML = s;
+}
+function renderProg() {
+  const k = clampK(today()), c = cfg(), a7 = avg7(k), dec = decision(k), st = Store.docs['d' + k] || {}, fo = DAYS.filter(x => x >= weekOf(k) && x <= k).map(x => (Store.docs['d' + x] || {}).fo).filter(Boolean).pop() || null;
+  const cin = fieldList('cin'), cal = calib();
+  const lastC = cin.length ? cin[cin.length - 1] : null;
+  const recalc = a7 != null && a7 <= c.w0 - 3;
+  $('#v-progresso').innerHTML = `<div class="prog">
+<div class="hero">${a7 != null ? `<p class="big">${nf1.format(a7)} kg</p><p class="unit">média dos últimos 7 dias; ${a7 <= c.w0 ? `${nf1.format(c.w0 - a7)} kg abaixo` : `${nf1.format(a7 - c.w0)} kg acima`} dos ${nf1.format(c.w0)} kg de 17/12</p>` : `<p class="big">${nf1.format(c.w0)} kg</p><p class="unit">peso de partida em 17/12. A média aparece com 3 pesagens na semana.</p>`}</div>
+<div class="pch"><svg id="wchart" role="img" aria-label="Peso diário e média de 7 dias, de 17/12 a 31/01, com a faixa de perda de 0,2 a 0,4 kg por semana"></svg></div>
+<div class="dec ${dec.id}"><h3>${dec.n}</h3><p>${dec.d}</p>${dec.basis ? `<p class="basis">${dec.basis}</p>` : ''}${recalc ? '<p class="basis">Você já perdeu ~3 kg: hora de recalcular as metas.</p>' : ''}</div>
+${cal ? `<p class="calib">${cal.need ? 'Calibração de 05 a 19/01: faltam dados para estimar o gasto (pelo menos 10 dias com 3 ou mais refeições marcadas e 8 pesagens).' : `Pelos seus registros de 05 a 19/01, o gasto fica em <b>~${kc(cal.tdee)} kcal por dia</b> (o plano usa ${kc(c.tdee)}). <button type="button" class="lnk" data-act="usetdee" data-v="${Math.round(cal.tdee / 10) * 10}">Usar esse valor</button>`}</p>` : ''}
+<section class="sec"><h3>Registrar hoje</h3>
+  <div class="fields">
+    <div class="fld"><label for="in-w2">${ic('scale')}Peso em jejum</label><div class="inp"><input id="in-w2" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="kg" value="${typeof st.w === 'number' ? nf1.format(st.w) : ''}"><span>kg</span></div></div>
+    <div class="fld"><label for="in-cin2">${ic('ruler')}Cintura</label><div class="inp"><input id="in-cin2" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${lastC ? nf1.format(lastC.v) : 'cm'}" value="${typeof st.cin === 'number' ? nf1.format(st.cin) : ''}"><span>cm</span></div></div>
+  </div>
+  <p class="lbl">${ic('dumbbell')} Força nos exercícios principais, nesta semana</p>
+  <div class="chips">${[['up', 'Subindo'], ['flat', 'Estável'], ['down', 'Caindo']].map(([v, l]) => chip('fo', v, l, fo === v)).join('')}</div>
+  ${lastC ? `<p class="hint">Última cintura: ${nf1.format(lastC.v)} cm em ${dm(lastC.k)}.</p>` : ''}
+</section>
+<section class="sec"><h3>Calendário de ajustes</h3><ul class="cal">
+  <li>${ic('info')}<span>Ajuste só a cada 2 semanas, pela tendência do peso, e nunca pela proteína.</span></li>
+  <li>${ic('partypopper')}<span>Dezembro: dados ruidosos por causa das festas; só observar.</span></li>
+  <li>${ic('scale')}<span>Primeira janela limpa de calibração: de 05 a 19/01.</span></li>
+  <li>${ic('trendingdown')}<span>Recalcular as metas a cada ~3–4 kg perdidos.</span></li>
+  <li>${ic('calendardays')}<span>Reavaliar a composição corporal, de preferência por DEXA, em 10–12 semanas (fim de fevereiro a início de março).</span></li>
+</ul></section></div>`;
+  drawChart();
+  if (window.ResizeObserver) { if (!chartRO) chartRO = new ResizeObserver(() => drawChart()); chartRO.disconnect(); chartRO.observe($('#wchart')); }
+}
+
+function renderGuia() {
+  const el = $('#v-guia'), was = [...el.querySelectorAll('details')].map(d => d.open);
+  const F = foods(), c = cfg();
+  const cafe = OPT.crep.v(F), shake = OPT.shake.v(F), nw = fv(F.nwhey), base = add(cafe, shake);
+  const tr = (n, v, cl) => `<tr${cl ? ` class="${cl}"` : ''}><td>${n}</td><td>${kc(v.k)}</td><td>${gr(v.p)}</td><td>${gr(v.g)}</td><td>${gr(v.c)}</td></tr>`;
+  const head = first => `<tr><th>${first}</th><th>kcal</th><th>P</th><th>G</th><th>C</th></tr>`;
+  const alm = add(PROT.coxa.v, ARROZ(250), FEIJAO(200), SALADA, FRUTA), lan = add(shake, FRUTA), sob = add(PROT.coxa.v, ARROZ(200), FEIJAO(100)), atu = add(fv(F.atum), mul(fv(F.pao), 3), fv(F.req));
+  const tot1 = add(cafe, alm, lan, sob), tot2 = add(cafe, alm, lan, atu);
+  const tbc = ['whey', 'atum'].filter(id => F[id].tbc && !F[id].ok);
+  const enxD = add(cafe, shake, PROT.peito.v, ARROZ(100), FEIJAO(100), SALADA, fv(F.atum), mul(fv(F.pao), 2), fv(F.req));
+  const S = [
+    ['Metas', `<p>O que manda é a média semanal de ~${kc(c.kcal)} kcal por dia (~${kc(c.kcal * 7)} kcal na semana), com pelo menos ${c.p} g de proteína todos os dias.</p>
+<table class="gtb"><tr><th>Item</th><th>Alvo</th></tr>
+<tr><td>Energia, média da semana</td><td>~${kc(c.kcal)} kcal/dia, já com os jantares livres</td></tr>
+<tr><td>Energia, dias de rotina</td><td>~2.400 kcal (2.300–2.450); a diferença fica para os jantares livres</td></tr>
+<tr><td>Proteína</td><td>≥ ${c.p} g/dia, fora de qualquer ajuste</td></tr>
+<tr><td>Gordura</td><td>60–75 g/dia, nunca abaixo de ~${c.g} g</td></tr>
+<tr><td>Carboidrato</td><td>Completa a energia: ~${Math.round(tot2.c / 5) * 5}–${Math.round(tot1.c / 5) * 5} g nos dias de rotina</td></tr>
+<tr><td>Fibra</td><td>≥ 38 g/dia: feijão, legumes, fruta e pão integral</td></tr>
+<tr><td>Ritmo de perda</td><td>0,2–0,4 kg/semana, pela média semanal do peso</td></tr></table>
+<p><b>Prioridades, nesta ordem:</b> média semanal de energia, proteína diária, piso de gordura e, por último, o carboidrato como variável de ajuste.</p>`],
+    ['Base fixa: café e shake', `<p>Café e shake fixos garantem ~${kc(base.k)} kcal e ~${gr(base.p)} g de proteína por dia.</p>
+<table class="gtb num">${head('Refeição')}${tr('Café: crepioca e shake', cafe)}${tr('Lanche: shake', shake)}${tr('Lanche: Natural Whey', nw)}${tr('Café + shake', base, 'tot')}</table>
+<p class="cap">P, G e C em gramas de proteína, gordura e carboidrato.${tbc.length ? ` Valores de ${tbc.map(id => id === 'whey' ? 'whey' : 'atum').join(' e ')} ainda provisórios: corrija pelo rótulo em Ajustes.` : ''}</p>
+<ul><li>Crepioca: 3 ovos, 10–15 g de goma e 1 colher de sopa cheia de requeijão light.</li><li>Shake: 200 ml de leite integral, de qualquer marca, com 1 medida (31 g) de whey Vitafor: ${kc(shake.k)} kcal e ${gr(shake.p)} g de proteína.</li><li>Ovos mexidos ou fritos com óleo: contar +5–10 g de gordura no café.</li><li>No HNSA: shake por volta das 10 h e Natural Whey à tarde, se bater fome.</li><li>Lanche portátil: whey no shaker e leite UHT de 200 ml, que não precisa de geladeira. Natural Whey só em casa.</li></ul>`],
+    ['Almoço e jantar em casa', `<p>Cada um leva uma porção de ~45 g de proteína, com arroz e feijão em quantidade generosa.</p>
+<table class="gtb num"><tr><th>Proteína, peso cozido</th><th>Porção</th><th>kcal</th><th>G</th></tr>${Object.keys(PROT).filter(id => !PROT[id].festa).map(id => `<tr><td>${PROT[id].n}</td><td>${PROT[id].q}</td><td>${kc(PROT[id].v.k)}</td><td>${gr(PROT[id].v.g)}</td></tr>`).join('')}<tr><td>Atum ao natural, lata azul (${gr(F.atum.p)} g de proteína)</td><td>1 lata</td><td>${kc(F.atum.k)}</td><td>${gr(F.atum.g)}</td></tr><tr><td>Atum com óleo, lata verde (${gr(F.atum2.p)} g de proteína)</td><td>1 lata</td><td>${kc(F.atum2.k)}</td><td>${nf1.format(F.atum2.g)}</td></tr></table>
+<p><b>Dia-modelo de rotina</b>, com os valores atuais:</p>
+<table class="gtb num">${head('Refeição')}${tr('Café: crepioca e shake', cafe)}${tr('Almoço: coxa, 250 g de arroz, 200 g de feijão, salada e fruta', alm)}${tr('Lanche: shake e fruta', lan)}${tr('Jantar: sobras com coxa', sob)}${tr('Total', tot1, 'tot')}${tr('Com jantar de atum, lata azul e 3 fatias', tot2)}</table>
+<ul><li>Evitar o dia enxuto (frango com pouco arroz e feijão e sanduíche de 2 fatias): ele fecha em só ~${kc(enxD.k)} kcal.</li><li>Com o jantar de atum, o dia fecha em ~${kc(tot2.k)} kcal: para ficar na faixa de rotina, some 1 fruta ou 25 g de amendoim, ou prefira as sobras.</li><li>Gordura acima do piso: leite integral, coxa, sobrecoxa e lombo liberados, fio de azeite na salada.</li><li>Dias de mais fome: 25 g de amendoim (~150 kcal, ~13 g de gordura).</li><li>Fibra até 38 g: concha extra de feijão, legumes no almoço, pão integral.</li><li>Dia em que quiser mais carboidrato: trocar o shake da tarde pelo Natural Whey.</li></ul>`],
+    ['Fora de casa: PF e self-service', `<p>Monte o prato nesta ordem: proteína, depois arroz e feijão, depois salada. Use o peso do prato como referência.</p>
+<table class="gtb"><tr><th>Situação</th><th>Como montar</th><th>Referência</th></tr>
+<tr><td>Self-service por quilo</td><td>~150 g de grelhado, ~200 g de arroz, ~150 g de feijão e salada</td><td>Prato de ~600 g ≈ 720 kcal e ~60 g de proteína</td></tr>
+<tr><td>Com fritura, farofa, molho cremoso ou maionese</td><td>Fritura no máximo 1 colher</td><td>Os mesmos 600 g podem passar de 1.000 kcal</td></tr>
+<tr><td>PF com grelhado</td><td>Grelhado, arroz, feijão e salada</td><td>~800 kcal</td></tr>
+<tr><td>PF com fritas</td><td>Trocar as fritas por salada ou legumes, ou comer metade</td><td>~1.070 kcal com 100 g de fritas</td></tr></table>
+<p><b>Calibrar o olho:</b> até o fim de dezembro, pesar as porções em casa e reparar em como 150 g de proteína e 250 g de arroz ocupam o prato; no restaurante, reproduzir no olho.</p>`],
+    ['Fim de semana', `<p>O alvo é o cenário A: jantares livres de ~1.400 kcal na sexta e no sábado, com o domingo planejado.</p>
+<ul><li>Domingo à noite é planejado por padrão; um sanduíche resolve.</li><li>No dia do jantar livre, café, lanche e almoço seguem o plano (~150 g de proteína antes do jantar).</li><li>Jantar livre: escolha livre, do tamanho de uma refeição (~1.400 kcal). Rodízio não é o padrão.</li></ul>
+<table class="gtb"><tr><th>Cenário</th><th>Média</th><th>Perda</th></tr>
+<tr><td>A. Sexta e sábado livres (~1.400 cada), domingo planejado: <b>alvo</b></td><td>~2.640</td><td>~0,35 kg/sem</td></tr>
+<tr><td>B. Sexta, sábado e domingo livres (~1.400 cada): aceitável</td><td>~2.760</td><td>~0,25 kg/sem</td></tr>
+<tr><td>C. Sexta e sábado de ~2.000, domingo de ~1.400: lento demais</td><td>~2.940</td><td>~0,1 kg/sem</td></tr>
+<tr><td>D. Três jantares de ~2.000: manutenção</td><td>~3.020</td><td>~0</td></tr></table>
+<p><b>Tamanhos de referência:</b> 1 fatia grande de pizza (~130 g) ~365 kcal; 1 lata de cerveja ~150 kcal; 100 g de batata frita ~270 kcal; 3 fatias de pizza e 2 latas ~1.400 kcal.</p>`],
+    ['Natal e Réveillon', `<p>Nas semanas de festa, os eventos tomam o lugar dos jantares livres do fim de semana: trocar, não somar.</p>
+<table class="gtb"><tr><th>Data</th><th>O que fazer</th></tr>
+<tr><td>18–20/12</td><td>Fim de semana normal: sexta e sábado livres, domingo planejado</td></tr>
+<tr><td>21–23/12</td><td>Rotina</td></tr>
+<tr><td>24/12</td><td>Café e lanche fixos e almoço enxuto (porção de proteína, salada, pouco arroz); ceia livre</td></tr>
+<tr><td>25/12</td><td>Almoço de Natal livre; jantar normal, com sobras como porção de proteína</td></tr>
+<tr><td>26–27/12</td><td>Padrão: as refeições livres da semana já foram a ceia e o almoço</td></tr>
+<tr><td>28–30/12</td><td>Rotina</td></tr>
+<tr><td>31/12</td><td>Café e lanche fixos e almoço enxuto; ceia livre</td></tr>
+<tr><td>01/01</td><td>Almoço livre; jantar normal</td></tr>
+<tr><td>02/01</td><td>Padrão: véspera do plantão das 7 h</td></tr></table>
+<ul><li>Sobras da ceia: peru, chester, pernil ou lombo como porção de proteína em pratos normais, sem estender a ceia por vários dias.</li><li>Balança: esperar alta nos 2–3 dias após cada evento; não compensar com jejum; olhar só a média semanal.</li><li>Álcool: alternar com água; evitar bebedeira em dia de treino e na véspera de plantão.</li></ul>`],
+    ['Janeiro por tipo de plantão', `<table class="gtb"><tr><th>Tipo</th><th>Datas</th><th>Sequência</th></tr>
+<tr><td>Diurno 07–19 h</td><td>3, 4, 7, 10, 11, 14, 15, 17, 18, 22, 23, 26</td><td>Café fixo em casa (~6 h), almoço no refeitório ou restaurante com as regras do PF (~12 h), shake (~16 h), jantar em casa (~20 h)</td></tr>
+<tr><td>Noturno 19–07 h</td><td>8, 12, 19, 28</td><td>Almoço normal (~13 h), refeição principal antes de sair (~17–18 h), de madrugada só o shake (~0–1 h), café fixo ao chegar e depois dormir</td></tr>
+<tr><td>Pós-noturno</td><td>9, 13, 20, 29</td><td>Almoço ao acordar, lanche e jantar; seguir o dia-modelo, sem buscar déficit</td></tr>
+<tr><td>Intermediário 17–23 h</td><td>6, 21, 25</td><td>Café, treino e almoço em casa, lanche reforçado (~16 h), shake ou sanduíche ao chegar</td></tr>
+<tr><td>Sem plantão</td><td>1, 2, 5, 16, 24, 27, 30, 31</td><td>Igual aos dias em casa de dezembro</td></tr></table>
+<ul><li><b>Jantares livres indicados:</b> 5, 15, 20, 23 (ou 24), 26, 29 e 30. No dia 1º, o almoço livre de Ano-Novo já é a refeição livre; jantar normal.</li><li><b>Evitar:</b> 2, 9, 13 e 16, vésperas de plantão às 7 h.</li><li>Semanas de 4 a 10 e de 11 a 17: só um jantar livre, ou um almoço livre numa folga.</li><li>Lanche portátil: whey no shaker e leite UHT de 200 ml; Natural Whey só em casa.</li><li>Semana com só 3 treinos: não mexer na dieta.</li></ul>`],
+    ['Sono, treino e proteína', `<p>O sono faz parte da prescrição: com privação de sono acumulada, comer em manutenção é melhor que manter o déficit.</p>
+<ul><li>Proteína em 4 refeições de ~40–45 g; bater o total do dia vale mais que a distribuição perfeita.</li><li>Opcional: 30–40 g de proteína de digestão lenta antes de dormir (laticínio ou caseína).</li><li>Treinar alimentado. Depois de jejum longo, como no pós-plantão, comer carboidrato e proteína antes do treino.</li><li>Em fases de privação de sono acumulada: comer em manutenção (+~350 kcal de carboidrato) e retomar o déficit depois.</li><li>Pausa opcional na dieta, para adesão: 1 semana em manutenção (~${kc(c.tdee)} kcal/dia) a cada 8–12 semanas.</li></ul>`],
+    ['Monitoramento e ajustes', `<p>Ajuste só a cada 2 semanas, pela tendência do peso, e nunca pela proteína. A aba Progresso aplica esta tabela aos seus registros.</p>
+<table class="gtb"><tr><th>Tendência de 2 semanas</th><th>Ação</th></tr>
+<tr><td>Perda de 0,2–0,4 kg/semana, ou de 0,1–0,2 kg com cintura caindo e força estável ou subindo</td><td>Manter</td></tr>
+<tr><td>Perda abaixo de 0,1 kg/semana com cintura estável</td><td>Primeiro, levar o fim de semana ao cenário A; depois, tirar 30–40 g de carboidrato dos dias de rotina</td></tr>
+<tr><td>Perda acima de 0,55 kg/semana, ou força caindo em vários exercícios</td><td>Somar 150–200 kcal de carboidrato (+40–50 g)</td></tr></table>
+<ul><li>Peso: diário, em jejum, depois de urinar; vale a média semanal.</li><li>Cintura: semanal, sempre no mesmo ponto (por exemplo, a cicatriz umbilical) e com a mesma fita.</li><li>Força: cargas e repetições dos exercícios principais, a cada treino.</li></ul>`],
+    ['Fontes', `<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34623696/">Murphy e Koehler, Scand J Med Sci Sports, 2022</a>: déficit energético e massa magra.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7739336/">Campbell et al., J Funct Morphol Kinesiol, 2020</a>: pausas na dieta e adesão.</li>
+<li>Peos et al. (ICECAP), Med Sci Sports Exerc, 2021: restrição intermitente.</li>
+<li>Nedeltcheva et al., Ann Intern Med, 2010: sono e perda de massa magra no déficit.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34187492/">Conlin et al., J Int Soc Sports Nutr, 2021</a>: dieta flexível e rígida.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/18551108/">Racette et al., Obesity, 2008</a>: fins de semana e peso.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10727591/">Yanovski et al., N Engl J Med, 2000</a>: ganho de peso nas festas.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/24533082/">Parr et al., PLoS One, 2014</a>: álcool e síntese de proteína muscular.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/23347102/">Ebrahim et al., Alcohol Clin Exp Res, 2013</a>: álcool e sono.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34860550/">Chellappa et al., Sci Adv, 2021</a>: horário das refeições no trabalho noturno.</li>
+<li><a href="https://researchnow.flinders.edu.au/en/publications/altering-meal-timing-to-improve-cognitive-performance-during-simu/">Gupta et al., Chronobiol Int, 2019</a>: lanche e refeição no plantão noturno.</li>
+<li><a href="https://www.e-publicacoes.uerj.br/demetra/article/download/3597/4355/22135">Demetra (UERJ)</a>: óleo em arroz e feijão de restaurante.</li>
+<li><a href="https://www.tabelatacoonline.com.br/">TACO e tabelas do IBGE</a>: composição de ovos, arroz, feijão, carnes e frutas.</li>
+<li>Rótulos fotografados: whey Vitafor (blend 3W), atum Gomes da Costa (latas azul e verde), pão de forma Wickbold e requeijão light; rótulos de Natural Whey Verde Campo e de leites integrais.</li></ul>`],
+  ];
+  el.innerHTML = `<div class="gd"><h2 class="gt">Guia do plano</h2><p class="gl2">As regras do documento de recomendações, com as contas refeitas pelos alimentos em Ajustes.</p>${S.map(([t, h], i) => `<details${was.length ? (was[i] ? ' open' : '') : (i === 0 ? ' open' : '')}><summary>${t}${ic('chevrondown')}</summary><div class="gb">${h}</div></details>`).join('')}</div>`;
+}
+
+/* ---------- painéis ---------- */
+function openSheet(kind, html, label) {
+  const s = $('#sheet');
+  UI.sheet = kind;
+  s.innerHTML = html;
+  s.setAttribute('aria-label', label || 'Painel');
+  s.hidden = false; $('#scrim').hidden = false;
+  document.body.classList.add('modal');
+  const f = s.querySelector('[data-act=close]'); if (f) f.focus({preventScroll: true});
+}
+function closeSheet() { $('#sheet').hidden = true; $('#scrim').hidden = true; document.body.classList.remove('modal'); UI.sheet = null; if (pending) render(); }
+const sheetHead = t => `<div class="sh-h"><h2>${t}</h2><button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></div>`;
+function openSettings() {
+  const F = foods(), c = cfg(), lab = {k: 'kcal', p: 'proteína (g)', g: 'gordura (g)', c: 'carbo (g)'};
+  const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  openSheet('set', `${sheetHead('Ajustes')}
+<section><h3>Alimentos fixos</h3><p class="desc">Valores por porção, usados em todas as contas do app. Corrija pelo rótulo.</p>
+${Object.keys(F).map(id => { const f = F[id]; return `<div class="food"><p class="fn"><b>${esc(f.n)}</b> <span>${esc(f.q)}</span>${f.tbc && !f.ok ? '<span class="tbc">aguardando rótulo</span>' : ''}</p><div class="fv">${['k', 'p', 'g', 'c'].map(mm => `<label>${lab[mm]}<input inputmode="decimal" autocomplete="off" data-food="${id}" data-m="${mm}" value="${fmt(f[mm])}" aria-label="${esc(f.n)}: ${lab[mm]}"></label>`).join('')}</div></div>`; }).join('')}
+</section>
+<section><h3>Metas</h3><p class="desc">Mude só quando a aba Progresso indicar um ajuste.</p><div class="tg">
+<label>Média de energia (kcal/dia)<input inputmode="numeric" data-tgt="kcal" value="${c.kcal}"></label>
+<label>Proteína mínima (g/dia)<input inputmode="numeric" data-tgt="p" value="${c.p}"></label>
+<label>Piso de gordura (g/dia)<input inputmode="numeric" data-tgt="g" value="${c.g}"></label>
+<label>Gasto estimado (kcal/dia)<input inputmode="numeric" data-tgt="tdee" value="${c.tdee}"></label>
+<label>Peso de partida em 17/12 (kg)<input inputmode="decimal" data-tgt="w0" value="${fmt(c.w0)}"></label></div></section>
+<section><h3>Seus registros</h3><p class="desc">${syncText()}</p><p style="margin-top:10px"><button type="button" class="btn" data-act="copy">${ic('copy')}Copiar os registros</button></p><div id="copyout"></div></section>`, 'Ajustes');
+}
+function openDayEdit() {
+  const P = planOf(UI.day), base = CAL[UI.day] || {t: 'casa'};
+  openSheet('day', `${sheetHead(`Ajustar ${dm(UI.day)}`)}
+<p class="lbl">Tipo de dia</p><div class="chips">${EDIT_TYPES.map(t => chip('settype', t, DT[t].n, P.t === t)).join('')}${DT[base.t] && !EDIT_TYPES.includes(base.t) ? chip('settype', base.t, esc(base.lb || DT[base.t].n), P.t === base.t) : ''}</div>
+<p class="lbl">Refeição livre</p><div class="chips">${chip('setfree', 1, 'Jantar livre neste dia', P.fr, true)}</div>
+<p class="desc">Use em trocas de plantão. O que já foi marcado continua salvo; refeições com o mesmo nome levam a marcação junto.</p>
+${P.ov || P.st.fr != null ? `<p style="margin-top:12px"><button type="button" class="btn" data-act="resetday">Voltar ao plano original</button></p>` : ''}`, 'Ajustar o dia');
+}
+function openQuick() {
+  const F = foods();
+  openSheet('quick', `${sheetHead('Fora do plano')}
+<div class="qg">${QUICK.map(q => `<button type="button" class="qi" data-act="q" data-v="${q[0]}"><b>${q[1]}</b><span>${kc(q[2](F).k)} kcal</span></button>`).join('')}</div>
+<form id="qform"><p class="lbl">Outra coisa</p><div class="qrow"><label>Nome<input id="q-n" maxlength="40" autocomplete="off"></label><label>kcal<input id="q-k" inputmode="numeric" autocomplete="off"></label><label>Proteína (g)<input id="q-p" inputmode="numeric" autocomplete="off"></label></div><button type="submit" class="btn pri">${ic('plus')}Adicionar</button></form>`, 'Fora do plano');
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2400); }
+
+/* ---------- ações ---------- */
+function effSel(k, slot) { const P = planOf(k), m = P.meals.find(x => x.slot === slot); return m ? selOf(P, m) : null; }
+function setMeal(k, slot, fn) {
+  const eff = effSel(k, slot); if (!eff) return;
+  editDay(k, 'm.' + slot, st => { st.m = st.m || {}; const cur = Object.assign({}, st.m[slot] || {}); fn(cur, eff); st.m[slot] = cur; });
+}
+const freeze = (cur, e) => { cur.o = e.o; cur.pr = e.pr; cur.b = e.b; cur.a = e.a; cur.s = e.s; cur.x = e.x.slice(); };
+function addX(e) { editDay(UI.day, 'x', st => { st.x = (Array.isArray(st.x) ? st.x : []).concat([Object.assign({at: Date.now()}, e)]); }); }
+function parseNum(raw, int) { let s = String(raw).trim().replace(/\s/g, ''); if (int) s = s.replace(/[.,]/g, ''); else s = s.replace(',', '.'); return s === '' ? null : Number(s); }
+function saveMeasure(k, field, el, lo, hi) {
+  const x = parseNum(el.value);
+  if (x === null) { editDay(k, field, st => { delete st[field]; }); return; }
+  if (!isFinite(x) || x < lo || x > hi) { el.setAttribute('aria-invalid', 'true'); toast(field === 'w' ? `Peso fora da faixa de ${lo} a ${hi} kg` : `Cintura fora da faixa de ${lo} a ${hi} cm`); return; }
+  el.removeAttribute('aria-invalid');
+  editDay(k, field, st => { st[field] = Math.round(x * 10) / 10; });
+  toast(field === 'w' ? 'Peso salvo' : 'Cintura salva');
+}
+async function copyData() {
+  const data = JSON.stringify({copiado_em: new Date().toLocaleString('pt-BR'), registros: Store.docs}, null, 1);
+  try { await navigator.clipboard.writeText(data); toast('Registros copiados'); }
+  catch (e) { const o = $('#copyout'); o.innerHTML = '<textarea readonly rows="6" aria-label="Registros em texto"></textarea><p class="desc">Selecione e copie o texto acima.</p>'; const ta = o.querySelector('textarea'); ta.value = data; ta.focus(); ta.select(); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act], .tab, .dc, #btn-set, #scrim'); if (!b) return;
+  if (b.id === 'scrim') return closeSheet();
+  if (b.id === 'btn-set') return openSettings();
+  if (b.classList.contains('tab')) { setTab(b.dataset.tab); return; }
+  if (b.classList.contains('dc')) { UI.day = b.dataset.k; UI.open = null; render(); return; }
+  const a = b.dataset.act, v = b.dataset.v, li = b.closest('.ml'), slot = li ? li.dataset.slot : null, k = UI.day;
+  switch (a) {
+    case 'close': closeSheet(); break;
+    case 'toggle': UI.open = UI.open === slot ? null : slot; render(); break;
+    case 'done': setMeal(k, slot, (cur, eff) => { freeze(cur, eff); cur.d = !eff.d; }); break;
+    case 'opt': setMeal(k, slot, cur => { cur.o = v; }); break;
+    case 'pr': setMeal(k, slot, cur => { cur.pr = v; }); break;
+    case 'b': setMeal(k, slot, cur => { cur.b = Number(v); }); break;
+    case 'a': setMeal(k, slot, cur => { cur.a = v; }); break;
+    case 's': setMeal(k, slot, cur => { cur.s = v; }); break;
+    case 'x': setMeal(k, slot, (cur, eff) => { cur.x = eff.x.includes(v) ? eff.x.filter(y => y !== v) : eff.x.concat([v]); }); break;
+    case 'alldone': { const P = planOf(k); const sels = P.meals.map(m => [m.slot, selOf(P, m)]); editDay(k, 'm', st => { st.m = st.m || {}; sels.forEach(([sl, s]) => { const cur = Object.assign({}, st.m[sl] || {}); freeze(cur, s); cur.d = true; st.m[sl] = cur; }); }); break; }
+    case 'dayedit': openDayEdit(); break;
+    case 'settype': { const base = (CAL[k] || {t: 'casa'}).t; editDay(k, 't', st => { if (v === base) delete st.t; else st.t = v; }); openDayEdit(); break; }
+    case 'setfree': { const P = planOf(k), nv = !P.fr, base = !!(CAL[k] || {}).fr; editDoc('d' + k, 'fr', st => { if (nv === base) delete st.fr; else st.fr = nv; if (st.m && st.m.jantar && !st.m.jantar.d) delete st.m.jantar.o; }); (Store.dirty['d' + k]).add('m.jantar'); openDayEdit(); break; }
+    case 'resetday': editDay(k, 't', st => { delete st.t; delete st.fr; }); Store.dirty['d' + k].add('fr'); closeSheet(); break;
+    case 'addx': openQuick(); break;
+    case 'q': addX({q: v}); closeSheet(); toast(`Adicionado: ${QM[v][1].toLowerCase()}`); break;
+    case 'delx': editDay(k, 'x', st => { const xs = Array.isArray(st.x) ? st.x.slice() : []; xs.splice(Number(v), 1); st.x = xs; }); break;
+    case 'addshake': UI.day = today(); addX({q: 'shake'}); toast('Shake adicionado'); break;
+    case 'wprev': case 'wnext': { const cur = UI.wk || weekOf(clampK(today())), i = WEEKS.indexOf(cur) + (a === 'wnext' ? 1 : -1); if (i >= 0 && i < WEEKS.length) { UI.wk = WEEKS[i]; render(); } break; }
+    case 'fo': { const t = clampK(today()); editDay(t, 'fo', st => { if (st.fo === v) delete st.fo; else st.fo = v; }); break; }
+    case 'usetdee': editDoc('settings', 't.tdee', st => { st.t = st.t || {}; st.t.tdee = Number(v); }); toast('Gasto estimado atualizado'); break;
+    case 'copy': copyData(); break;
+    case 'openset': openSettings(); break;
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'qform') return;
+  e.preventDefault();
+  const n = $('#q-n').value.trim().slice(0, 40), kk = parseNum($('#q-k').value, true), p = parseNum($('#q-p').value);
+  if (kk === null || !isFinite(kk) || kk <= 0 || kk > 5000) { $('#q-k').setAttribute('aria-invalid', 'true'); toast('Informe as calorias'); return; }
+  addX({n: n || 'Outro', k: Math.round(kk), p: p !== null && isFinite(p) && p >= 0 && p < 400 ? Math.round(p) : 0});
+  closeSheet(); toast('Adicionado');
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'in-w') saveMeasure(UI.day, 'w', t, 30, 250);
+  else if (t.id === 'in-cin') saveMeasure(UI.day, 'cin', t, 40, 200);
+  else if (t.id === 'in-w2') saveMeasure(clampK(today()), 'w', t, 30, 250);
+  else if (t.id === 'in-cin2') saveMeasure(clampK(today()), 'cin', t, 40, 200);
+  else if (t.dataset.food) {
+    const x = parseNum(t.value), id = t.dataset.food, mm = t.dataset.m;
+    if (x === null || !isFinite(x) || x < 0 || x > 3000) { t.setAttribute('aria-invalid', 'true'); return; }
+    t.removeAttribute('aria-invalid');
+    editDoc('settings', 'f.' + id, st => { st.f = st.f || {}; const cur = Object.assign({}, st.f[id] || {}); cur[mm] = x; cur.ok = true; st.f[id] = cur; });
+    const badge = t.closest('.food').querySelector('.tbc'); if (badge) badge.remove();
+  } else if (t.dataset.tgt) {
+    const key = t.dataset.tgt, x = parseNum(t.value, key === 'kcal' || key === 'tdee'), lim = {kcal: [1500, 4500], p: [100, 300], g: [30, 150], tdee: [1800, 5000], w0: [40, 200]}[key];
+    if (x === null || !isFinite(x) || x < lim[0] || x > lim[1]) { t.setAttribute('aria-invalid', 'true'); toast(`Use um valor entre ${lim[0]} e ${lim[1]}`); return; }
+    t.removeAttribute('aria-invalid');
+    if (key === 'w0') editDoc('settings', 'w0', st => { st.w0 = Math.round(x * 10) / 10; });
+    else editDoc('settings', 't.' + key, st => { st.t = st.t || {}; st.t[key] = Math.round(x); });
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && UI.sheet) { closeSheet(); return; }
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.closest('.fld')) { e.target.blur(); return; }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.classList && e.target.classList.contains('dc')) {
+    const i = DAYS.indexOf(UI.day) + (e.key === 'ArrowRight' ? 1 : -1);
+    if (i >= 0 && i < DAYS.length) { e.preventDefault(); UI.day = DAYS[i]; UI.open = null; render(); const nb = $(`.dc[data-k="${UI.day}"]`); if (nb) { nb.focus({preventScroll: true}); centerSel(); } }
+  }
+});
+document.addEventListener('focusout', () => { setTimeout(() => { if (pending) render(); }, 0); });
+function setTab(t) {
+  if (!TABS.includes(t)) return;
+  UI.tab = t; UI.open = null;
+  if (location.hash.slice(1) !== t) location.hash = t;
+  render(); window.scrollTo(0, 0);
+  if (t === 'hoje') centerSel();
+}
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h) && h !== UI.tab) setTab(h); });
+addEventListener('claude:export', e => {
+  const rows = DAYS.map(k => { const T = dayT(k), st = T.P.st; return {'Data': dm(k), 'Dia': title(T.P), 'Energia do dia (kcal)': kc(T.plan.k), 'Proteína (g)': gr(T.plan.p), 'Refeições marcadas': `${T.nd} de ${T.rows.length}`, 'Peso (kg)': typeof st.w === 'number' ? nf1.format(st.w) : '', 'Cintura (cm)': typeof st.cin === 'number' ? nf1.format(st.cin) : ''}; });
+  if (e.detail && e.detail.setRows) e.detail.setRows('#meals', rows);
+});
+setInterval(() => { if (UI.tab === 'hoje' && UI.day === today() && !UI.sheet) render(); }, 5 * 60 * 1000);
+const flushAll = () => Object.keys(Store.dirty).forEach(id => { clearTimeout(Store.timers[id]); flush(id); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+window.addEventListener('pagehide', flushAll);
+
+/* ---------- início ---------- */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({tab: UI.tab, day: UI.day, wk: UI.wk}));
+function start(d) {
+  d = d || {};
+  const h = location.hash.slice(1);
+  if (TABS.includes(h)) UI.tab = h; else if (TABS.includes(d.tab)) UI.tab = d.tab;
+  if (d.day && DAYS.includes(d.day)) UI.day = d.day;
+  if (d.wk && WEEKS.includes(d.wk)) UI.wk = d.wk;
+  render(); centerSel();
+  connect();
+}
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+})();
+</script>
+</body>
+</html>
